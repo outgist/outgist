@@ -11,10 +11,10 @@
   grep -rni "sqz" --include="*.{go,md,yml,yaml,sh,ps1}" .   # 应无输出（历史说明除外）
   ```
   改完跑 `go mod tidy && go test ./...`。
-- [ ] **owner 占坑（`outgist` 与 `outgist-dev` 一起注册）**：用当前 GitHub 账号在 Settings → Organizations → New organization 分别创建两个免费组织，两个名称共享 GitHub 用户名空间，都要拿下：
-  - `outgist`（主）：创建仓库 `outgist/outgist` 并推送本仓库；
-  - `outgist-dev`（备用/防抢注）：创建占位仓库 `outgist-dev/outgist`，README 写明 `Reserved name; official project: https://github.com/outgist/outgist`，组织 profile 也留一句导向主仓库。
-  - 包名占位（可选，防 npm / crates.io 抢注）：npm 包 `outgist`、crates.io crate `outgist` 截至 2026-12-26 均空闲，可发 0.0.0 占位包；发布 Go 模块前确认两个组织都已注册。
+- [x] **owner 占坑（`outgist` 与 `outgist-dev` 均已注册）**：2026-12-26 已在 GitHub 创建两个组织（均属账号 `latadaoren`）：
+  - `outgist`：Organization，id `373775534`，created `2026-12-26T06:47:26Z`；待创建仓库 `outgist/outgist` 并推送本仓库；
+  - `outgist-dev`：Organization，id `373777765`，created `2026-12-26T06:55:55Z`；防抢注备用，待创建占位仓库 `outgist-dev/outgist`（README 写明 `Reserved name; official project: https://github.com/outgist/outgist`）。
+  - 包名占位（可选，防 npm / crates.io 抢注）：npm 包 `outgist`、crates.io crate `outgist` 截至 2026-12-26 空闲，可发 0.0.0 占位包。
 - [ ] **录 GIF / 终端录屏**：README 第一屏建议放 10 秒演示（原始 2.1 MB → 摘要 4 KB → `recall` 取回）。当前 README 用的是真实文本输出，没有 GIF。
 - [ ] **真实 MCP 客户端联调**：在 Claude Code / Codex 中手工跑一次 `run` → `recall` → `list_runs`。当前只有协议层自动化测试。
 - [ ] **`--llm` 联调（可选）**：配置 `[llm] enabled=true` + `OUTGIST_LLM_API_KEY`，确认润色结果通过事实校验、失败时回退。当前只有编译与回退逻辑检查。
