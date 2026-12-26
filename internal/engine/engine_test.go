@@ -3,10 +3,15 @@ package engine
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 	"unicode/utf8"
@@ -375,5 +380,269 @@ func TestRunBigSingleLine(t *testing.T) {
 	}
 	if res.RawLines != 1 {
 		t.Errorf("raw lines = %d", res.RawLines)
+	}
+}
+
+// ---- optional LLM polish (--llm) ----
+
+type llmMock struct {
+	calls   atomic.Int32
+	mu      sync.Mutex
+	auth    string
+	model   string
+	userMsg string
+}
+
+func (m *llmMock) snapshot() (auth, model, userMsg string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.auth, m.model, m.userMsg
+}
+
+func extractDigestFromPrompt(user string) string {
+	s := user
+	if i := strings.Index(s, "DIGEST:\n"); i >= 0 {
+		s = s[i+len("DIGEST:\n"):]
+	}
+	if j := strings.Index(s, "\n\nFIRST RAW LINES"); j >= 0 {
+		s = s[:j]
+	}
+	return s
+}
+
+func startLLMMock(t *testing.T, state *llmMock, mode string) *httptest.Server {
+	t.Helper()
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		state.calls.Add(1)
+		b, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Errorf("llm mock: read body: %v", err)
+		}
+		var req struct {
+			Model    string `json:"model"`
+			Messages []struct {
+				Role    string `json:"role"`
+				Content string `json:"content"`
+			} `json:"messages"`
+		}
+		if err := json.Unmarshal(b, &req); err != nil {
+			t.Errorf("llm mock: bad request JSON: %v", err)
+			http.Error(w, "bad request", http.StatusBadRequest)
+			return
+		}
+		user := ""
+		if len(req.Messages) > 1 {
+			user = req.Messages[1].Content
+		}
+		state.mu.Lock()
+		state.auth = r.Header.Get("Authorization")
+		state.model = req.Model
+		state.userMsg = user
+		state.mu.Unlock()
+
+		content := ""
+		switch mode {
+		case "echo":
+			content = extractDigestFromPrompt(user)
+		case "drop-fact":
+			content = "[sqz deadbeef] polished summary that dropped every fact"
+		case "http-error":
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusBadGateway)
+			_, _ = io.WriteString(w, `{"error":{"message":"upstream down"}}`)
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"choices": []map[string]any{{"message": map[string]any{"role": "assistant", "content": content}}},
+		})
+	}))
+}
+
+func withLLM(baseURL, model string) func(*Options) {
+	return func(o *Options) {
+		o.UseLLM = true
+		o.Cfg.LLM = config.LLM{
+			Enabled: true, BaseURL: baseURL, Model: model,
+			APIKeyEnv: "SQZ_LLM_TEST_KEY", TimeoutSec: 5,
+		}
+	}
+}
+
+func TestRunLLMPolishAccepted(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "sk-llm-test")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "echo")
+	defer srv.Close()
+
+	res := runMode(t, "secret", st, withLLM(srv.URL+"/v1", "llm-echo"))
+	if res.StartErr != nil {
+		t.Fatal(res.StartErr)
+	}
+	if res.Mode != "llm" {
+		t.Fatalf("mode = %s, want llm (warnings=%v)\n%s", res.Mode, res.Warnings, res.Digest)
+	}
+	if len(res.Warnings) != 0 {
+		t.Errorf("unexpected warnings: %v", res.Warnings)
+	}
+	if res.ExitCode != 1 {
+		t.Errorf("exit code = %d, want child exit code 1 preserved", res.ExitCode)
+	}
+	if res.ReducerStats["llm_used"] != 1 || res.ReducerStats["llm_fallback"] != 0 {
+		t.Errorf("llm stats = %v, want llm_used=1 llm_fallback=0", res.ReducerStats)
+	}
+	if m := digest.Verify(res.Digest, res.Facts); len(m) != 0 {
+		t.Errorf("polished digest failed fact verification: %v", m)
+	}
+	if !strings.HasPrefix(res.Digest, "[sqz "+res.RunID+"]") {
+		t.Errorf("digest header changed:\n%s", res.Digest)
+	}
+	if len(res.FactsMissing) != 0 {
+		t.Errorf("facts missing on accepted run: %v", res.FactsMissing)
+	}
+	row, err := st.GetRun(context.Background(), res.RunID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if row.Mode != "llm" {
+		t.Errorf("stored mode = %q, want llm", row.Mode)
+	}
+	if body, _, err := st.GetDigest(context.Background(), res.RunID); err != nil || body != res.Digest {
+		t.Errorf("stored digest mismatch: err=%v equal=%v", err, body == res.Digest)
+	}
+
+	if state.calls.Load() != 1 {
+		t.Errorf("llm calls = %d, want 1", state.calls.Load())
+	}
+	auth, model, userMsg := state.snapshot()
+	if auth != "Bearer sk-llm-test" {
+		t.Errorf("Authorization = %q", auth)
+	}
+	if model != "llm-echo" {
+		t.Errorf("model = %q", model)
+	}
+	if !strings.Contains(userMsg, "FIRST RAW LINES") || !strings.Contains(userMsg, "DIGEST:\n[sqz "+res.RunID+"]") {
+		t.Errorf("prompt missing digest or raw snippet:\n%s", userMsg)
+	}
+	// The raw snippet sent to the LLM must already be redacted.
+	for _, secret := range []string{"abcdef1234567890xyz", "hunter2"} {
+		if strings.Contains(userMsg, secret) {
+			t.Errorf("raw secret %q leaked to the LLM:\n%s", secret, userMsg)
+		}
+	}
+	if !strings.Contains(userMsg, "Bearer ***") || !strings.Contains(userMsg, "password=***") {
+		t.Errorf("redacted markers missing from LLM prompt:\n%s", userMsg)
+	}
+}
+
+func TestRunLLMPolishDropsFacts(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "sk-llm-test")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "drop-fact")
+	defer srv.Close()
+
+	res := runMode(t, "large", st, withLLM(srv.URL+"/v1", "drop-facts"))
+	if res.Mode != "digest" {
+		t.Fatalf("mode = %s, want deterministic digest fallback\n%s", res.Mode, res.Digest)
+	}
+	if res.ReducerStats["llm_fallback"] != 1 || res.ReducerStats["llm_used"] != 0 {
+		t.Errorf("llm stats = %v, want llm_fallback=1 llm_used=0", res.ReducerStats)
+	}
+	if len(res.Warnings) == 0 || !strings.Contains(strings.Join(res.Warnings, "\n"), "facts were missing") {
+		t.Errorf("warnings = %v, want fact-check fallback warning", res.Warnings)
+	}
+	if !strings.HasPrefix(res.Digest, "[sqz "+res.RunID+"]") {
+		t.Errorf("fallback digest is not the deterministic one:\n%s", res.Digest)
+	}
+	if m := digest.Verify(res.Digest, res.Facts); len(m) != 0 {
+		t.Errorf("fallback digest failed fact verification: %v", m)
+	}
+	if row, err := st.GetRun(context.Background(), res.RunID); err != nil || row.Mode != "digest" {
+		t.Errorf("stored mode = %q err=%v, want digest", row.Mode, err)
+	}
+}
+
+func TestRunLLMPolishEndpointError(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "sk-llm-test")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "http-error")
+	defer srv.Close()
+
+	res := runMode(t, "large", st, withLLM(srv.URL+"/v1", "broken"))
+	if res.Mode != "digest" || res.ReducerStats["llm_fallback"] != 1 {
+		t.Fatalf("mode=%s stats=%v, want digest fallback", res.Mode, res.ReducerStats)
+	}
+	if joined := strings.Join(res.Warnings, "\n"); !strings.Contains(joined, "HTTP 502") || !strings.Contains(joined, "upstream down") {
+		t.Errorf("warnings = %v, want HTTP 502 detail", res.Warnings)
+	}
+	if strings.Contains(res.Digest, "deadbeef") || !strings.HasPrefix(res.Digest, "[sqz "+res.RunID+"]") {
+		t.Errorf("digest is not deterministic:\n%s", res.Digest)
+	}
+}
+
+func TestRunLLMDisabledSkipsRequest(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "sk-llm-test")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "echo")
+	defer srv.Close()
+
+	res := runMode(t, "large", st, func(o *Options) {
+		o.UseLLM = true
+		o.Cfg.LLM = config.LLM{
+			Enabled: false, BaseURL: srv.URL + "/v1", Model: "m",
+			APIKeyEnv: "SQZ_LLM_TEST_KEY", TimeoutSec: 5,
+		}
+	})
+	if res.Mode != "digest" || res.ReducerStats["llm_fallback"] != 1 {
+		t.Fatalf("mode=%s stats=%v, want digest fallback", res.Mode, res.ReducerStats)
+	}
+	if joined := strings.Join(res.Warnings, "\n"); !strings.Contains(joined, "llm.enabled is false") {
+		t.Errorf("warnings = %v, want disabled-config warning", res.Warnings)
+	}
+	if state.calls.Load() != 0 {
+		t.Errorf("llm endpoint called %d times while disabled", state.calls.Load())
+	}
+}
+
+func TestRunLLMWithoutAPIKeySkipsRequest(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "echo")
+	defer srv.Close()
+
+	res := runMode(t, "large", st, withLLM(srv.URL+"/v1", "m"))
+	if res.Mode != "digest" || res.ReducerStats["llm_fallback"] != 1 {
+		t.Fatalf("mode=%s stats=%v, want digest fallback", res.Mode, res.ReducerStats)
+	}
+	if joined := strings.Join(res.Warnings, "\n"); !strings.Contains(joined, "SQZ_LLM_TEST_KEY is not set") {
+		t.Errorf("warnings = %v, want missing-key warning", res.Warnings)
+	}
+	if state.calls.Load() != 0 {
+		t.Errorf("llm endpoint called %d times without an API key", state.calls.Load())
+	}
+}
+
+func TestRunLLMNotCalledWithoutFlag(t *testing.T) {
+	t.Setenv("SQZ_LLM_TEST_KEY", "sk-llm-test")
+	st := newStore(t)
+	var state llmMock
+	srv := startLLMMock(t, &state, "echo")
+	defer srv.Close()
+
+	res := runMode(t, "large", st, func(o *Options) {
+		o.Cfg.LLM = config.LLM{
+			Enabled: true, BaseURL: srv.URL + "/v1", Model: "m",
+			APIKeyEnv: "SQZ_LLM_TEST_KEY", TimeoutSec: 5,
+		}
+	})
+	if res.Mode != "digest" || len(res.Warnings) != 0 {
+		t.Fatalf("mode=%s warnings=%v, want plain digest", res.Mode, res.Warnings)
+	}
+	if state.calls.Load() != 0 {
+		t.Errorf("llm endpoint called %d times without --llm", state.calls.Load())
 	}
 }
