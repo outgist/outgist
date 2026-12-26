@@ -1,0 +1,9 @@
+# Normalise line endings across platforms for consistent diffs and scripts.
+* text=auto eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Generated/test data is kept byte-for-byte.
+testdata/chinese_gbk.log binary
+bin/ binary
