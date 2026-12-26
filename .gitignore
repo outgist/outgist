@@ -1,0 +1,21 @@
+# build outputs
+bin/
+dist/
+*.exe
+
+# local sqz data / test homes
+.sqz-*/
+.sqz-test*/
+.sqz-demo/
+.sqz-big*/
+.sqz-prof*/
+
+# scratch files
+.tmp*
+*.pprof
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

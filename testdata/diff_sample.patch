@@ -1,0 +1,340 @@
+diff --git a/src/auth/login.go b/src/auth/login.go
+index 1a2b3c4..5d6e7f8 100644
+--- a/src/auth/login.go
++++ b/src/auth/login.go
+@@ -40,7 +40,9 @@ func (s *Service) Login(ctx context.Context) error {
+ 	user, err := s.repo.Find(ctx, email)
++	if user == nil {
++		return ErrInvalidCredentials
++	}
+ 	if !user.Active {
++	// padding line 0
++	// padding line 1
++	// padding line 2
++	// padding line 3
++	// padding line 4
++	// padding line 5
++	// padding line 6
++	// padding line 7
++	// padding line 8
++	// padding line 9
++	// padding line 10
++	// padding line 11
++	// padding line 12
++	// padding line 13
++	// padding line 14
++	// padding line 15
++	// padding line 16
++	// padding line 17
++	// padding line 18
++	// padding line 19
++	// padding line 20
++	// padding line 21
++	// padding line 22
++	// padding line 23
++	// padding line 24
++	// padding line 25
++	// padding line 26
++	// padding line 27
++	// padding line 28
++	// padding line 29
++	// padding line 30
++	// padding line 31
++	// padding line 32
++	// padding line 33
++	// padding line 34
++	// padding line 35
++	// padding line 36
++	// padding line 37
++	// padding line 38
++	// padding line 39
+-	// removed line 0
+-	// removed line 1
+-	// removed line 2
+-	// removed line 3
+-	// removed line 4
+-	// removed line 5
+-	// removed line 6
+-	// removed line 7
+-	// removed line 8
+-	// removed line 9
+-	// removed line 10
+-	// removed line 11
+-	// removed line 12
+-	// removed line 13
+-	// removed line 14
+-	// removed line 15
+-	// removed line 16
+-	// removed line 17
+-	// removed line 18
+-	// removed line 19
+-	// removed line 20
+-	// removed line 21
+-	// removed line 22
+-	// removed line 23
+-	// removed line 24
+diff --git a/src/order/refund.go b/src/order/refund.go
+--- a/src/order/refund.go
++++ b/src/order/refund.go
+@@ -100,5 +102,6 @@ func (r *Refunder) Refund(ctx context.Context, id string) error {
++	refundID := uuid.NewString()
++	// refund change 0
++	// refund change 1
++	// refund change 2
++	// refund change 3
++	// refund change 4
++	// refund change 5
++	// refund change 6
++	// refund change 7
++	// refund change 8
++	// refund change 9
++	// refund change 10
++	// refund change 11
++	// refund change 12
++	// refund change 13
++	// refund change 14
++	// refund change 15
++	// refund change 16
++	// refund change 17
++	// refund change 18
++	// refund change 19
+diff --git a/pkg/file_00.go b/pkg/file_00.go
+--- a/pkg/file_00.go
++++ b/pkg/file_00.go
+@@ -1,3 +1,4 @@ func f0() {
++	println("change 0-0")
+diff --git a/pkg/file_01.go b/pkg/file_01.go
+--- a/pkg/file_01.go
++++ b/pkg/file_01.go
+@@ -1,3 +1,4 @@ func f1() {
++	println("change 1-0")
++	println("change 1-1")
+-	println("old 1-0")
+diff --git a/pkg/file_02.go b/pkg/file_02.go
+--- a/pkg/file_02.go
++++ b/pkg/file_02.go
+@@ -1,3 +1,4 @@ func f2() {
++	println("change 2-0")
++	println("change 2-1")
++	println("change 2-2")
+-	println("old 2-0")
+-	println("old 2-1")
+diff --git a/pkg/file_03.go b/pkg/file_03.go
+--- a/pkg/file_03.go
++++ b/pkg/file_03.go
+@@ -1,3 +1,4 @@ func f3() {
++	println("change 3-0")
++	println("change 3-1")
++	println("change 3-2")
++	println("change 3-3")
+diff --git a/pkg/file_04.go b/pkg/file_04.go
+--- a/pkg/file_04.go
++++ b/pkg/file_04.go
+@@ -1,3 +1,4 @@ func f4() {
++	println("change 4-0")
++	println("change 4-1")
++	println("change 4-2")
++	println("change 4-3")
++	println("change 4-4")
+-	println("old 4-0")
+diff --git a/pkg/file_05.go b/pkg/file_05.go
+--- a/pkg/file_05.go
++++ b/pkg/file_05.go
+@@ -1,3 +1,4 @@ func f5() {
++	println("change 5-0")
+-	println("old 5-0")
+-	println("old 5-1")
+diff --git a/pkg/file_06.go b/pkg/file_06.go
+--- a/pkg/file_06.go
++++ b/pkg/file_06.go
+@@ -1,3 +1,4 @@ func f6() {
++	println("change 6-0")
++	println("change 6-1")
+diff --git a/pkg/file_07.go b/pkg/file_07.go
+--- a/pkg/file_07.go
++++ b/pkg/file_07.go
+@@ -1,3 +1,4 @@ func f7() {
++	println("change 7-0")
++	println("change 7-1")
++	println("change 7-2")
+-	println("old 7-0")
+diff --git a/pkg/file_08.go b/pkg/file_08.go
+--- a/pkg/file_08.go
++++ b/pkg/file_08.go
+@@ -1,3 +1,4 @@ func f8() {
++	println("change 8-0")
++	println("change 8-1")
++	println("change 8-2")
++	println("change 8-3")
+-	println("old 8-0")
+-	println("old 8-1")
+diff --git a/pkg/file_09.go b/pkg/file_09.go
+--- a/pkg/file_09.go
++++ b/pkg/file_09.go
+@@ -1,3 +1,4 @@ func f9() {
++	println("change 9-0")
++	println("change 9-1")
++	println("change 9-2")
++	println("change 9-3")
++	println("change 9-4")
+diff --git a/pkg/file_10.go b/pkg/file_10.go
+--- a/pkg/file_10.go
++++ b/pkg/file_10.go
+@@ -1,3 +1,4 @@ func f10() {
++	println("change 10-0")
+-	println("old 10-0")
+diff --git a/pkg/file_11.go b/pkg/file_11.go
+--- a/pkg/file_11.go
++++ b/pkg/file_11.go
+@@ -1,3 +1,4 @@ func f11() {
++	println("change 11-0")
++	println("change 11-1")
+-	println("old 11-0")
+-	println("old 11-1")
+diff --git a/pkg/file_12.go b/pkg/file_12.go
+--- a/pkg/file_12.go
++++ b/pkg/file_12.go
+@@ -1,3 +1,4 @@ func f12() {
++	println("change 12-0")
++	println("change 12-1")
++	println("change 12-2")
+diff --git a/pkg/file_13.go b/pkg/file_13.go
+--- a/pkg/file_13.go
++++ b/pkg/file_13.go
+@@ -1,3 +1,4 @@ func f13() {
++	println("change 13-0")
++	println("change 13-1")
++	println("change 13-2")
++	println("change 13-3")
+-	println("old 13-0")
+diff --git a/pkg/file_14.go b/pkg/file_14.go
+--- a/pkg/file_14.go
++++ b/pkg/file_14.go
+@@ -1,3 +1,4 @@ func f14() {
++	println("change 14-0")
++	println("change 14-1")
++	println("change 14-2")
++	println("change 14-3")
++	println("change 14-4")
+-	println("old 14-0")
+-	println("old 14-1")
+diff --git a/pkg/file_15.go b/pkg/file_15.go
+--- a/pkg/file_15.go
++++ b/pkg/file_15.go
+@@ -1,3 +1,4 @@ func f15() {
++	println("change 15-0")
+diff --git a/pkg/file_16.go b/pkg/file_16.go
+--- a/pkg/file_16.go
++++ b/pkg/file_16.go
+@@ -1,3 +1,4 @@ func f16() {
++	println("change 16-0")
++	println("change 16-1")
+-	println("old 16-0")
+diff --git a/pkg/file_17.go b/pkg/file_17.go
+--- a/pkg/file_17.go
++++ b/pkg/file_17.go
+@@ -1,3 +1,4 @@ func f17() {
++	println("change 17-0")
++	println("change 17-1")
++	println("change 17-2")
+-	println("old 17-0")
+-	println("old 17-1")
+diff --git a/pkg/file_18.go b/pkg/file_18.go
+--- a/pkg/file_18.go
++++ b/pkg/file_18.go
+@@ -1,3 +1,4 @@ func f18() {
++	println("change 18-0")
++	println("change 18-1")
++	println("change 18-2")
++	println("change 18-3")
+diff --git a/pkg/file_19.go b/pkg/file_19.go
+--- a/pkg/file_19.go
++++ b/pkg/file_19.go
+@@ -1,3 +1,4 @@ func f19() {
++	println("change 19-0")
++	println("change 19-1")
++	println("change 19-2")
++	println("change 19-3")
++	println("change 19-4")
+-	println("old 19-0")
+diff --git a/pkg/file_20.go b/pkg/file_20.go
+--- a/pkg/file_20.go
++++ b/pkg/file_20.go
+@@ -1,3 +1,4 @@ func f20() {
++	println("change 20-0")
+-	println("old 20-0")
+-	println("old 20-1")
+diff --git a/pkg/file_21.go b/pkg/file_21.go
+--- a/pkg/file_21.go
++++ b/pkg/file_21.go
+@@ -1,3 +1,4 @@ func f21() {
++	println("change 21-0")
++	println("change 21-1")
+diff --git a/pkg/file_22.go b/pkg/file_22.go
+--- a/pkg/file_22.go
++++ b/pkg/file_22.go
+@@ -1,3 +1,4 @@ func f22() {
++	println("change 22-0")
++	println("change 22-1")
++	println("change 22-2")
+-	println("old 22-0")
+diff --git a/pkg/file_23.go b/pkg/file_23.go
+--- a/pkg/file_23.go
++++ b/pkg/file_23.go
+@@ -1,3 +1,4 @@ func f23() {
++	println("change 23-0")
++	println("change 23-1")
++	println("change 23-2")
++	println("change 23-3")
+-	println("old 23-0")
+-	println("old 23-1")
+diff --git a/pkg/file_24.go b/pkg/file_24.go
+--- a/pkg/file_24.go
++++ b/pkg/file_24.go
+@@ -1,3 +1,4 @@ func f24() {
++	println("change 24-0")
++	println("change 24-1")
++	println("change 24-2")
++	println("change 24-3")
++	println("change 24-4")
+diff --git a/pkg/file_25.go b/pkg/file_25.go
+--- a/pkg/file_25.go
++++ b/pkg/file_25.go
+@@ -1,3 +1,4 @@ func f25() {
++	println("change 25-0")
+-	println("old 25-0")
+diff --git a/pkg/file_26.go b/pkg/file_26.go
+--- a/pkg/file_26.go
++++ b/pkg/file_26.go
+@@ -1,3 +1,4 @@ func f26() {
++	println("change 26-0")
++	println("change 26-1")
+-	println("old 26-0")
+-	println("old 26-1")
+diff --git a/pkg/file_27.go b/pkg/file_27.go
+--- a/pkg/file_27.go
++++ b/pkg/file_27.go
+@@ -1,3 +1,4 @@ func f27() {
++	println("change 27-0")
++	println("change 27-1")
++	println("change 27-2")
+diff --git a/pkg/file_28.go b/pkg/file_28.go
+--- a/pkg/file_28.go
++++ b/pkg/file_28.go
+@@ -1,3 +1,4 @@ func f28() {
++	println("change 28-0")
++	println("change 28-1")
++	println("change 28-2")
++	println("change 28-3")
+-	println("old 28-0")
+diff --git a/pkg/file_29.go b/pkg/file_29.go
+--- a/pkg/file_29.go
++++ b/pkg/file_29.go
+@@ -1,3 +1,4 @@ func f29() {
++	println("change 29-0")
++	println("change 29-1")
++	println("change 29-2")
++	println("change 29-3")
++	println("change 29-4")
+-	println("old 29-0")
+-	println("old 29-1")

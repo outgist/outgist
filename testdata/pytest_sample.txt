@@ -1,0 +1,965 @@
+============================= test session starts ==============================
+platform win32 -- Python 3.11.9, pytest-8.2.0, pluggy-1.5.0
+rootdir: E://work//demo
+collected 352 items
+tests/test_misc.py::test_case_000 PASSED [   0%]
+tests/test_misc.py::test_case_001 PASSED [   0%]
+tests/test_misc.py::test_case_002 PASSED [   0%]
+tests/test_misc.py::test_case_003 PASSED [   0%]
+tests/test_misc.py::test_case_004 PASSED [   1%]
+tests/test_misc.py::test_case_005 PASSED [   1%]
+tests/test_misc.py::test_case_006 PASSED [   1%]
+tests/test_misc.py::test_case_007 PASSED [   1%]
+tests/test_misc.py::test_case_008 PASSED [   2%]
+tests/test_misc.py::test_case_009 PASSED [   2%]
+tests/test_misc.py::test_case_010 PASSED [   2%]
+tests/test_misc.py::test_case_011 PASSED [   3%]
+tests/test_misc.py::test_case_012 PASSED [   3%]
+tests/test_misc.py::test_case_013 PASSED [   3%]
+tests/test_misc.py::test_case_014 PASSED [   3%]
+tests/test_misc.py::test_case_015 PASSED [   4%]
+tests/test_misc.py::test_case_016 PASSED [   4%]
+tests/test_misc.py::test_case_017 PASSED [   4%]
+tests/test_misc.py::test_case_018 PASSED [   5%]
+tests/test_misc.py::test_case_019 PASSED [   5%]
+tests/test_misc.py::test_case_020 PASSED [   5%]
+tests/test_misc.py::test_case_021 PASSED [   5%]
+tests/test_misc.py::test_case_022 PASSED [   6%]
+tests/test_misc.py::test_case_023 PASSED [   6%]
+tests/test_misc.py::test_case_024 PASSED [   6%]
+tests/test_misc.py::test_case_025 PASSED [   7%]
+tests/test_misc.py::test_case_026 PASSED [   7%]
+tests/test_misc.py::test_case_027 PASSED [   7%]
+tests/test_misc.py::test_case_028 PASSED [   7%]
+tests/test_misc.py::test_case_029 PASSED [   8%]
+tests/test_misc.py::test_case_030 PASSED [   8%]
+tests/test_misc.py::test_case_031 PASSED [   8%]
+tests/test_misc.py::test_case_032 PASSED [   9%]
+tests/test_misc.py::test_case_033 PASSED [   9%]
+tests/test_misc.py::test_case_034 PASSED [   9%]
+tests/test_misc.py::test_case_035 PASSED [   9%]
+tests/test_misc.py::test_case_036 PASSED [  10%]
+tests/test_misc.py::test_case_037 PASSED [  10%]
+tests/test_misc.py::test_case_038 PASSED [  10%]
+tests/test_misc.py::test_case_039 PASSED [  11%]
+tests/test_misc.py::test_case_040 PASSED [  11%]
+tests/test_misc.py::test_case_041 PASSED [  11%]
+tests/test_misc.py::test_case_042 PASSED [  11%]
+tests/test_misc.py::test_case_043 PASSED [  12%]
+tests/test_misc.py::test_case_044 PASSED [  12%]
+tests/test_misc.py::test_case_045 PASSED [  12%]
+tests/test_misc.py::test_case_046 PASSED [  13%]
+tests/test_misc.py::test_case_047 PASSED [  13%]
+tests/test_misc.py::test_case_048 PASSED [  13%]
+tests/test_misc.py::test_case_049 PASSED [  13%]
+tests/test_misc.py::test_case_050 PASSED [  14%]
+tests/test_misc.py::test_case_051 PASSED [  14%]
+tests/test_misc.py::test_case_052 PASSED [  14%]
+tests/test_misc.py::test_case_053 PASSED [  15%]
+tests/test_misc.py::test_case_054 PASSED [  15%]
+tests/test_misc.py::test_case_055 PASSED [  15%]
+tests/test_misc.py::test_case_056 PASSED [  15%]
+tests/test_misc.py::test_case_057 PASSED [  16%]
+tests/test_misc.py::test_case_058 PASSED [  16%]
+tests/test_misc.py::test_case_059 PASSED [  16%]
+tests/test_misc.py::test_case_060 PASSED [  17%]
+tests/test_misc.py::test_case_061 PASSED [  17%]
+tests/test_misc.py::test_case_062 PASSED [  17%]
+tests/test_misc.py::test_case_063 PASSED [  17%]
+tests/test_misc.py::test_case_064 PASSED [  18%]
+tests/test_misc.py::test_case_065 PASSED [  18%]
+tests/test_misc.py::test_case_066 PASSED [  18%]
+tests/test_misc.py::test_case_067 PASSED [  19%]
+tests/test_misc.py::test_case_068 PASSED [  19%]
+tests/test_misc.py::test_case_069 PASSED [  19%]
+tests/test_misc.py::test_case_070 PASSED [  19%]
+tests/test_misc.py::test_case_071 PASSED [  20%]
+tests/test_misc.py::test_case_072 PASSED [  20%]
+tests/test_misc.py::test_case_073 PASSED [  20%]
+tests/test_misc.py::test_case_074 PASSED [  21%]
+tests/test_misc.py::test_case_075 PASSED [  21%]
+tests/test_misc.py::test_case_076 PASSED [  21%]
+tests/test_misc.py::test_case_077 PASSED [  21%]
+tests/test_misc.py::test_case_078 PASSED [  22%]
+tests/test_misc.py::test_case_079 PASSED [  22%]
+tests/test_misc.py::test_case_080 PASSED [  22%]
+tests/test_misc.py::test_case_081 PASSED [  23%]
+tests/test_misc.py::test_case_082 PASSED [  23%]
+tests/test_misc.py::test_case_083 PASSED [  23%]
+tests/test_misc.py::test_case_084 PASSED [  23%]
+tests/test_misc.py::test_case_085 PASSED [  24%]
+tests/test_misc.py::test_case_086 PASSED [  24%]
+tests/test_misc.py::test_case_087 PASSED [  24%]
+tests/test_misc.py::test_case_088 PASSED [  25%]
+tests/test_misc.py::test_case_089 PASSED [  25%]
+tests/test_misc.py::test_case_090 PASSED [  25%]
+tests/test_misc.py::test_case_091 PASSED [  25%]
+tests/test_misc.py::test_case_092 PASSED [  26%]
+tests/test_misc.py::test_case_093 PASSED [  26%]
+tests/test_misc.py::test_case_094 PASSED [  26%]
+tests/test_misc.py::test_case_095 PASSED [  26%]
+tests/test_misc.py::test_case_096 PASSED [  27%]
+tests/test_misc.py::test_case_097 PASSED [  27%]
+tests/test_misc.py::test_case_098 PASSED [  27%]
+tests/test_misc.py::test_case_099 PASSED [  28%]
+tests/test_misc.py::test_case_100 PASSED [  28%]
+tests/test_misc.py::test_case_101 PASSED [  28%]
+tests/test_misc.py::test_case_102 PASSED [  28%]
+tests/test_misc.py::test_case_103 PASSED [  29%]
+tests/test_misc.py::test_case_104 PASSED [  29%]
+tests/test_misc.py::test_case_105 PASSED [  29%]
+tests/test_misc.py::test_case_106 PASSED [  30%]
+tests/test_misc.py::test_case_107 PASSED [  30%]
+tests/test_misc.py::test_case_108 PASSED [  30%]
+tests/test_misc.py::test_case_109 PASSED [  30%]
+tests/test_misc.py::test_case_110 PASSED [  31%]
+tests/test_misc.py::test_case_111 PASSED [  31%]
+tests/test_misc.py::test_case_112 PASSED [  31%]
+tests/test_misc.py::test_case_113 PASSED [  32%]
+tests/test_misc.py::test_case_114 PASSED [  32%]
+tests/test_misc.py::test_case_115 PASSED [  32%]
+tests/test_misc.py::test_case_116 PASSED [  32%]
+tests/test_misc.py::test_case_117 PASSED [  33%]
+tests/test_misc.py::test_case_118 PASSED [  33%]
+tests/test_misc.py::test_case_119 PASSED [  33%]
+tests/test_misc.py::test_case_120 PASSED [  34%]
+tests/test_misc.py::test_case_121 PASSED [  34%]
+tests/test_misc.py::test_case_122 PASSED [  34%]
+tests/test_misc.py::test_case_123 PASSED [  34%]
+tests/test_misc.py::test_case_124 PASSED [  35%]
+tests/test_misc.py::test_case_125 PASSED [  35%]
+tests/test_misc.py::test_case_126 PASSED [  35%]
+tests/test_misc.py::test_case_127 PASSED [  36%]
+tests/test_misc.py::test_case_128 PASSED [  36%]
+tests/test_misc.py::test_case_129 PASSED [  36%]
+tests/test_misc.py::test_case_130 PASSED [  36%]
+tests/test_misc.py::test_case_131 PASSED [  37%]
+tests/test_misc.py::test_case_132 PASSED [  37%]
+tests/test_misc.py::test_case_133 PASSED [  37%]
+tests/test_misc.py::test_case_134 PASSED [  38%]
+tests/test_misc.py::test_case_135 PASSED [  38%]
+tests/test_misc.py::test_case_136 PASSED [  38%]
+tests/test_misc.py::test_case_137 PASSED [  38%]
+tests/test_misc.py::test_case_138 PASSED [  39%]
+tests/test_misc.py::test_case_139 PASSED [  39%]
+tests/test_misc.py::test_case_140 PASSED [  39%]
+tests/test_misc.py::test_case_141 PASSED [  40%]
+tests/test_misc.py::test_case_142 PASSED [  40%]
+tests/test_misc.py::test_case_143 PASSED [  40%]
+tests/test_misc.py::test_case_144 PASSED [  40%]
+tests/test_misc.py::test_case_145 PASSED [  41%]
+tests/test_misc.py::test_case_146 PASSED [  41%]
+tests/test_misc.py::test_case_147 PASSED [  41%]
+tests/test_misc.py::test_case_148 PASSED [  42%]
+tests/test_misc.py::test_case_149 PASSED [  42%]
+tests/test_misc.py::test_case_150 PASSED [  42%]
+tests/test_misc.py::test_case_151 PASSED [  42%]
+tests/test_misc.py::test_case_152 PASSED [  43%]
+tests/test_misc.py::test_case_153 PASSED [  43%]
+tests/test_misc.py::test_case_154 PASSED [  43%]
+tests/test_misc.py::test_case_155 PASSED [  44%]
+tests/test_misc.py::test_case_156 PASSED [  44%]
+tests/test_misc.py::test_case_157 PASSED [  44%]
+tests/test_misc.py::test_case_158 PASSED [  44%]
+tests/test_misc.py::test_case_159 PASSED [  45%]
+tests/test_misc.py::test_case_160 PASSED [  45%]
+tests/test_misc.py::test_case_161 PASSED [  45%]
+tests/test_misc.py::test_case_162 PASSED [  46%]
+tests/test_misc.py::test_case_163 PASSED [  46%]
+tests/test_misc.py::test_case_164 PASSED [  46%]
+tests/test_misc.py::test_case_165 PASSED [  46%]
+tests/test_misc.py::test_case_166 PASSED [  47%]
+tests/test_misc.py::test_case_167 PASSED [  47%]
+tests/test_misc.py::test_case_168 PASSED [  47%]
+tests/test_misc.py::test_case_169 PASSED [  48%]
+tests/test_misc.py::test_case_170 PASSED [  48%]
+tests/test_misc.py::test_case_171 PASSED [  48%]
+tests/test_misc.py::test_case_172 PASSED [  48%]
+tests/test_misc.py::test_case_173 PASSED [  49%]
+tests/test_misc.py::test_case_174 PASSED [  49%]
+tests/test_misc.py::test_case_175 PASSED [  49%]
+tests/test_misc.py::test_case_176 PASSED [  50%]
+tests/test_misc.py::test_case_177 PASSED [  50%]
+tests/test_misc.py::test_case_178 PASSED [  50%]
+tests/test_misc.py::test_case_179 PASSED [  50%]
+tests/test_misc.py::test_case_180 PASSED [  51%]
+tests/test_misc.py::test_case_181 PASSED [  51%]
+tests/test_misc.py::test_case_182 PASSED [  51%]
+tests/test_misc.py::test_case_183 PASSED [  51%]
+tests/test_misc.py::test_case_184 PASSED [  52%]
+tests/test_misc.py::test_case_185 PASSED [  52%]
+tests/test_misc.py::test_case_186 PASSED [  52%]
+tests/test_misc.py::test_case_187 PASSED [  53%]
+tests/test_misc.py::test_case_188 PASSED [  53%]
+tests/test_misc.py::test_case_189 PASSED [  53%]
+tests/test_misc.py::test_case_190 PASSED [  53%]
+tests/test_misc.py::test_case_191 PASSED [  54%]
+tests/test_misc.py::test_case_192 PASSED [  54%]
+tests/test_misc.py::test_case_193 PASSED [  54%]
+tests/test_misc.py::test_case_194 PASSED [  55%]
+tests/test_misc.py::test_case_195 PASSED [  55%]
+tests/test_misc.py::test_case_196 PASSED [  55%]
+tests/test_misc.py::test_case_197 PASSED [  55%]
+tests/test_misc.py::test_case_198 PASSED [  56%]
+tests/test_misc.py::test_case_199 PASSED [  56%]
+tests/test_misc.py::test_case_200 PASSED [  56%]
+tests/test_misc.py::test_case_201 PASSED [  57%]
+tests/test_misc.py::test_case_202 PASSED [  57%]
+tests/test_misc.py::test_case_203 PASSED [  57%]
+tests/test_misc.py::test_case_204 PASSED [  57%]
+tests/test_misc.py::test_case_205 PASSED [  58%]
+tests/test_misc.py::test_case_206 PASSED [  58%]
+tests/test_misc.py::test_case_207 PASSED [  58%]
+tests/test_misc.py::test_case_208 PASSED [  59%]
+tests/test_misc.py::test_case_209 PASSED [  59%]
+tests/test_misc.py::test_case_210 PASSED [  59%]
+tests/test_misc.py::test_case_211 PASSED [  59%]
+tests/test_misc.py::test_case_212 PASSED [  60%]
+tests/test_misc.py::test_case_213 PASSED [  60%]
+tests/test_misc.py::test_case_214 PASSED [  60%]
+tests/test_misc.py::test_case_215 PASSED [  61%]
+tests/test_misc.py::test_case_216 PASSED [  61%]
+tests/test_misc.py::test_case_217 PASSED [  61%]
+tests/test_misc.py::test_case_218 PASSED [  61%]
+tests/test_misc.py::test_case_219 PASSED [  62%]
+tests/test_misc.py::test_case_220 PASSED [  62%]
+tests/test_misc.py::test_case_221 PASSED [  62%]
+tests/test_misc.py::test_case_222 PASSED [  63%]
+tests/test_misc.py::test_case_223 PASSED [  63%]
+tests/test_misc.py::test_case_224 PASSED [  63%]
+tests/test_misc.py::test_case_225 PASSED [  63%]
+tests/test_misc.py::test_case_226 PASSED [  64%]
+tests/test_misc.py::test_case_227 PASSED [  64%]
+tests/test_misc.py::test_case_228 PASSED [  64%]
+tests/test_misc.py::test_case_229 PASSED [  65%]
+tests/test_misc.py::test_case_230 PASSED [  65%]
+tests/test_misc.py::test_case_231 PASSED [  65%]
+tests/test_misc.py::test_case_232 PASSED [  65%]
+tests/test_misc.py::test_case_233 PASSED [  66%]
+tests/test_misc.py::test_case_234 PASSED [  66%]
+tests/test_misc.py::test_case_235 PASSED [  66%]
+tests/test_misc.py::test_case_236 PASSED [  67%]
+tests/test_misc.py::test_case_237 PASSED [  67%]
+tests/test_misc.py::test_case_238 PASSED [  67%]
+tests/test_misc.py::test_case_239 PASSED [  67%]
+tests/test_misc.py::test_case_240 PASSED [  68%]
+tests/test_misc.py::test_case_241 PASSED [  68%]
+tests/test_misc.py::test_case_242 PASSED [  68%]
+tests/test_misc.py::test_case_243 PASSED [  69%]
+tests/test_misc.py::test_case_244 PASSED [  69%]
+tests/test_misc.py::test_case_245 PASSED [  69%]
+tests/test_misc.py::test_case_246 PASSED [  69%]
+tests/test_misc.py::test_case_247 PASSED [  70%]
+tests/test_misc.py::test_case_248 PASSED [  70%]
+tests/test_misc.py::test_case_249 PASSED [  70%]
+tests/test_misc.py::test_case_250 PASSED [  71%]
+tests/test_misc.py::test_case_251 PASSED [  71%]
+tests/test_misc.py::test_case_252 PASSED [  71%]
+tests/test_misc.py::test_case_253 PASSED [  71%]
+tests/test_misc.py::test_case_254 PASSED [  72%]
+tests/test_misc.py::test_case_255 PASSED [  72%]
+tests/test_misc.py::test_case_256 PASSED [  72%]
+tests/test_misc.py::test_case_257 PASSED [  73%]
+tests/test_misc.py::test_case_258 PASSED [  73%]
+tests/test_misc.py::test_case_259 PASSED [  73%]
+tests/test_misc.py::test_case_260 PASSED [  73%]
+tests/test_misc.py::test_case_261 PASSED [  74%]
+tests/test_misc.py::test_case_262 PASSED [  74%]
+tests/test_misc.py::test_case_263 PASSED [  74%]
+tests/test_misc.py::test_case_264 PASSED [  75%]
+tests/test_misc.py::test_case_265 PASSED [  75%]
+tests/test_misc.py::test_case_266 PASSED [  75%]
+tests/test_misc.py::test_case_267 PASSED [  75%]
+tests/test_misc.py::test_case_268 PASSED [  76%]
+tests/test_misc.py::test_case_269 PASSED [  76%]
+tests/test_misc.py::test_case_270 PASSED [  76%]
+tests/test_misc.py::test_case_271 PASSED [  76%]
+tests/test_misc.py::test_case_272 PASSED [  77%]
+tests/test_misc.py::test_case_273 PASSED [  77%]
+tests/test_misc.py::test_case_274 PASSED [  77%]
+tests/test_misc.py::test_case_275 PASSED [  78%]
+tests/test_misc.py::test_case_276 PASSED [  78%]
+tests/test_misc.py::test_case_277 PASSED [  78%]
+tests/test_misc.py::test_case_278 PASSED [  78%]
+tests/test_misc.py::test_case_279 PASSED [  79%]
+tests/test_misc.py::test_case_280 PASSED [  79%]
+tests/test_misc.py::test_case_281 PASSED [  79%]
+tests/test_misc.py::test_case_282 PASSED [  80%]
+tests/test_misc.py::test_case_283 PASSED [  80%]
+tests/test_misc.py::test_case_284 PASSED [  80%]
+tests/test_misc.py::test_case_285 PASSED [  80%]
+tests/test_misc.py::test_case_286 PASSED [  81%]
+tests/test_misc.py::test_case_287 PASSED [  81%]
+tests/test_misc.py::test_case_288 PASSED [  81%]
+tests/test_misc.py::test_case_289 PASSED [  82%]
+tests/test_misc.py::test_case_290 PASSED [  82%]
+tests/test_misc.py::test_case_291 PASSED [  82%]
+tests/test_misc.py::test_case_292 PASSED [  82%]
+tests/test_misc.py::test_case_293 PASSED [  83%]
+tests/test_misc.py::test_case_294 PASSED [  83%]
+tests/test_misc.py::test_case_295 PASSED [  83%]
+tests/test_misc.py::test_case_296 PASSED [  84%]
+tests/test_misc.py::test_case_297 PASSED [  84%]
+tests/test_misc.py::test_case_298 PASSED [  84%]
+tests/test_misc.py::test_case_299 PASSED [  84%]
+tests/test_misc.py::test_case_300 PASSED [  85%]
+tests/test_misc.py::test_case_301 PASSED [  85%]
+tests/test_misc.py::test_case_302 PASSED [  85%]
+tests/test_misc.py::test_case_303 PASSED [  86%]
+tests/test_misc.py::test_case_304 PASSED [  86%]
+tests/test_misc.py::test_case_305 PASSED [  86%]
+tests/test_misc.py::test_case_306 PASSED [  86%]
+tests/test_misc.py::test_case_307 PASSED [  87%]
+tests/test_misc.py::test_case_308 PASSED [  87%]
+tests/test_misc.py::test_case_309 PASSED [  87%]
+tests/test_misc.py::test_case_310 PASSED [  88%]
+tests/test_misc.py::test_case_311 PASSED [  88%]
+tests/test_misc.py::test_case_312 PASSED [  88%]
+tests/test_misc.py::test_case_313 PASSED [  88%]
+tests/test_misc.py::test_case_314 PASSED [  89%]
+tests/test_misc.py::test_case_315 PASSED [  89%]
+tests/test_misc.py::test_case_316 PASSED [  89%]
+tests/test_misc.py::test_case_317 PASSED [  90%]
+tests/test_misc.py::test_case_318 PASSED [  90%]
+tests/test_misc.py::test_case_319 PASSED [  90%]
+tests/test_misc.py::test_case_320 PASSED [  90%]
+tests/test_misc.py::test_case_321 PASSED [  91%]
+tests/test_misc.py::test_case_322 PASSED [  91%]
+tests/test_misc.py::test_case_323 PASSED [  91%]
+tests/test_misc.py::test_case_324 PASSED [  92%]
+tests/test_misc.py::test_case_325 PASSED [  92%]
+tests/test_misc.py::test_case_326 PASSED [  92%]
+tests/test_misc.py::test_case_327 PASSED [  92%]
+tests/test_misc.py::test_case_328 PASSED [  93%]
+tests/test_misc.py::test_case_329 PASSED [  93%]
+tests/test_misc.py::test_case_330 PASSED [  93%]
+tests/test_misc.py::test_case_331 PASSED [  94%]
+tests/test_misc.py::test_case_332 PASSED [  94%]
+tests/test_misc.py::test_case_333 PASSED [  94%]
+tests/test_misc.py::test_case_334 PASSED [  94%]
+tests/test_misc.py::test_case_335 PASSED [  95%]
+tests/test_misc.py::test_case_336 PASSED [  95%]
+tests/test_misc.py::test_case_337 PASSED [  95%]
+tests/test_misc.py::test_case_338 PASSED [  96%]
+tests/test_misc.py::test_case_339 PASSED [  96%]
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+tests/test_legacy.py::test_old_api
+  C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, use datetime.now(timezone.utc)
+    warnings.warn(msg, DeprecationWarning)
+=================================== FAILURES ===================================
+_________________________________ test_login_expired __________________________________
+    def test_login_expired():
+        resp = client.get('/x')
+>       assert resp.status_code == 401
+E       AssertionError: expected 401, got 200
+
+tests/test_auth.py:45: AssertionError
+_________________________________ test_refund_partial __________________________________
+    def test_refund_partial():
+        resp = client.get('/x')
+>       assert resp.status_code == 401
+E       KeyError: 'refund_id'
+
+tests/test_order.py:112: KeyError
+_________________________________ test_parse_empty __________________________________
+    def test_parse_empty():
+        resp = client.get('/x')
+>       assert resp.status_code == 401
+E       ValueError: empty payload
+
+tests/test_parser.py:18: ValueError
+_________________________________ test_extra_0 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 0
+
+tests/test_extra_0.py:20: AssertionError
+_________________________________ test_extra_1 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 1
+
+tests/test_extra_1.py:21: AssertionError
+_________________________________ test_extra_2 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 2
+
+tests/test_extra_2.py:22: AssertionError
+_________________________________ test_extra_3 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 3
+
+tests/test_extra_3.py:23: AssertionError
+_________________________________ test_extra_4 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 4
+
+tests/test_extra_4.py:24: AssertionError
+_________________________________ test_extra_5 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 5
+
+tests/test_extra_5.py:25: AssertionError
+_________________________________ test_extra_6 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 6
+
+tests/test_extra_6.py:26: AssertionError
+_________________________________ test_extra_7 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 7
+
+tests/test_extra_7.py:27: AssertionError
+_________________________________ test_extra_8 __________________________________
+>       assert value == expected
+E       AssertionError: extra failure 8
+
+tests/test_extra_8.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_auth.py::test_login_expired - AssertionError: expected 401, got 200
+FAILED tests/test_order.py::test_refund_partial - KeyError: 'refund_id'
+FAILED tests/test_parser.py::test_parse_empty - ValueError: empty payload
+FAILED tests/test_extra_0.py::test_extra_0 - AssertionError: extra failure 0
+FAILED tests/test_extra_1.py::test_extra_1 - AssertionError: extra failure 1
+FAILED tests/test_extra_2.py::test_extra_2 - AssertionError: extra failure 2
+FAILED tests/test_extra_3.py::test_extra_3 - AssertionError: extra failure 3
+FAILED tests/test_extra_4.py::test_extra_4 - AssertionError: extra failure 4
+FAILED tests/test_extra_5.py::test_extra_5 - AssertionError: extra failure 5
+FAILED tests/test_extra_6.py::test_extra_6 - AssertionError: extra failure 6
+FAILED tests/test_extra_7.py::test_extra_7 - AssertionError: extra failure 7
+FAILED tests/test_extra_8.py::test_extra_8 - AssertionError: extra failure 8
+======================== 12 failed, 340 passed, 8 warnings in 91.20s ========================

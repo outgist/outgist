@@ -1,0 +1,74 @@
+# goreleaser configuration (v2). See https://goreleaser.com
+# Builds single static binaries (CGO_ENABLED=0) for linux/darwin/windows x amd64/arm64.
+version: 2
+
+project_name: sqz
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: sqz
+    main: ./cmd/sqz
+    binary: sqz
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ts:
+      - false
+    ldflags:
+      - -s -w -X github.com/sqz-dev/sqz/internal/version.Version={{ .Version }} -X github.com/sqz-dev/sqz/internal/version.Commit={{ .ShortCommit }} -X github.com/sqz-dev/sqz/internal/version.Date={{ .Date }}
+
+archives:
+  - id: sqz
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - README.en.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "^bench:"
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: "Bug fixes"
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: Others
+      order: 999
+
+release:
+  draft: false
+  prerelease: auto
+  footer: |
+    **Full Changelog**: https://github.com/sqz-dev/sqz/compare/{{ .PreviousTag }}...{{ .Tag }}

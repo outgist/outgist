@@ -1,0 +1,129 @@
+   Compiling shop-core v0.4.1 (C:/work/demo)
+warning: unused variable: `x`
+ --> src/legacy.rs:8:9
+error[E0308]: mismatched types
+ --> src/module_1.rs:11:5
+  |
+11 |     let total: i32 = compute(1);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:12:5
+  |
+12 |     let total: i32 = compute(2);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:13:5
+  |
+13 |     let total: i32 = compute(3);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:14:5
+  |
+14 |     let total: i32 = compute(4);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:15:5
+  |
+15 |     let total: i32 = compute(5);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:16:5
+  |
+16 |     let total: i32 = compute(6);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:17:5
+  |
+17 |     let total: i32 = compute(7);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:18:5
+  |
+18 |     let total: i32 = compute(8);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:19:5
+  |
+19 |     let total: i32 = compute(9);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:20:5
+  |
+20 |     let total: i32 = compute(10);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:21:5
+  |
+21 |     let total: i32 = compute(11);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:22:5
+  |
+22 |     let total: i32 = compute(12);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:23:5
+  |
+23 |     let total: i32 = compute(13);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:24:5
+  |
+24 |     let total: i32 = compute(14);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:25:5
+  |
+25 |     let total: i32 = compute(15);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:26:5
+  |
+26 |     let total: i32 = compute(16);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:27:5
+  |
+27 |     let total: i32 = compute(17);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:28:5
+  |
+28 |     let total: i32 = compute(18);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:29:5
+  |
+29 |     let total: i32 = compute(19);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:30:5
+  |
+30 |     let total: i32 = compute(20);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:31:5
+  |
+31 |     let total: i32 = compute(21);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_2.rs:32:5
+  |
+32 |     let total: i32 = compute(22);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_3.rs:33:5
+  |
+33 |     let total: i32 = compute(23);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_0.rs:34:5
+  |
+34 |     let total: i32 = compute(24);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error[E0308]: mismatched types
+ --> src/module_1.rs:35:5
+  |
+35 |     let total: i32 = compute(25);
+  |                        ^^^^^^^ expected `i32`, found `usize`
+error: could not compile `shop-core` (lib) due to 25 previous errors
