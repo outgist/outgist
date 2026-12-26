@@ -10,8 +10,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/recall"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/recall"
+	"github.com/outgist/outgist/internal/store"
 )
 
 type recallJSONView struct {
@@ -62,10 +62,10 @@ func (a *app) recallCmd() *cobra.Command {
 		Short: "Retrieve the digest or original output lines for a run",
 		Long: `Fetches stored output for run <id>.
 
-  sqz recall <id>                            show the stored digest
-  sqz recall <id> --grep "KeyError" -C 3     search the original output with context
-  sqz recall <id> --lines 12000-12040        fetch an exact line range
-  sqz recall <id> --grep foo --after-line N  continue after a truncated result
+  outgist recall <id>                            show the stored digest
+  outgist recall <id> --grep "KeyError" -C 3     search the original output with context
+  outgist recall <id> --lines 12000-12040        fetch an exact line range
+  outgist recall <id> --grep foo --after-line N  continue after a truncated result
 
 Search checks the FTS5 index of information lines first and falls back to a
 streaming scan of the compressed original when the index yields no verified hit.`,
@@ -98,7 +98,7 @@ streaming scan of the compressed original when the index yields no verified hit.
 			})
 			if err != nil {
 				if errors.Is(err, store.ErrNotFound) {
-					return fmt.Errorf("run %q not found (try: sqz list)", id)
+					return fmt.Errorf("run %q not found (try: outgist list)", id)
 				}
 				return err
 			}

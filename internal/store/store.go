@@ -36,7 +36,7 @@ func Open(home string) (*Store, error) {
 	}
 	_ = os.Chmod(abs, 0o700)
 
-	p := filepath.Join(abs, "sqz.db")
+	p := filepath.Join(abs, "outgist.db")
 	dsn := "file:" + filepath.ToSlash(p) + "?_pragma=busy_timeout(2000)&_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)"
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {

@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sqz-dev/sqz/internal/config"
+	"github.com/outgist/outgist/internal/config"
 )
 
 const systemPrompt = `You are polishing a deterministic terminal-output digest for a coding agent.
@@ -23,7 +23,7 @@ Rewrite the digest for clarity and readability ONLY.
 Rules:
 - Do NOT add any fact that is not in the digest.
 - Keep every file path, line number, test name, error message, exit code, run id, byte/line count, percentage, recall command and omission count EXACTLY as given.
-- Keep the first header line (starting with "[sqz ") unchanged.
+- Keep the first header line (starting with "[outgist ") unchanged.
 - Keep the "omitted" and "full" footer lines unchanged (you may keep everything else too).
 - Keep it compact: never exceed the original length by more than 5%.
 - Output only the digest text: no preamble, no explanations, no Markdown code fences.`

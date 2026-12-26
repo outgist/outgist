@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sqz-dev/sqz/internal/reducer"
-	"github.com/sqz-dev/sqz/internal/token"
+	"github.com/outgist/outgist/internal/reducer"
+	"github.com/outgist/outgist/internal/token"
 )
 
 // Input is everything the renderer needs to produce a digest.
@@ -236,10 +236,10 @@ func Verify(body string, f Facts) []string {
 	if !strings.Contains(body, formatDuration(f.DurationMs)) {
 		add("duration")
 	}
-	if !strings.Contains(body, "[sqz "+f.RunID+"]") {
+	if !strings.Contains(body, "[outgist "+f.RunID+"]") {
 		add("run_id")
 	}
-	if !strings.Contains(body, "sqz recall "+f.RunID) {
+	if !strings.Contains(body, "outgist recall "+f.RunID) {
 		add("recall_hint")
 	}
 	if !strings.Contains(body, "\nomitted  ") {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/store"
 )
 
 type fixture struct {
@@ -100,7 +100,7 @@ func TestRecallLinesRangeAndPagination(t *testing.T) {
 	if res.Mode != "lines" || len(res.Matches) != 3 || res.Truncated {
 		t.Fatalf("lines res = %+v", res)
 	}
-	if !strings.HasPrefix(res.Text, "[sqz recall @ lines 100-102]") {
+	if !strings.HasPrefix(res.Text, "[outgist recall @ lines 100-102]") {
 		t.Errorf("header = %q", strings.SplitN(res.Text, "\n", 2)[0])
 	}
 	if !strings.Contains(res.Text, "100 | ERROR database connection refused for order 42") {
@@ -115,7 +115,7 @@ func TestRecallLinesRangeAndPagination(t *testing.T) {
 	if len(res.Matches) == 0 || res.Matches[0].Line != 106 {
 		t.Fatalf("after-line start = %+v", res.Matches)
 	}
-	if !strings.HasPrefix(res.Text, "[sqz recall @ lines 106-110]") {
+	if !strings.HasPrefix(res.Text, "[outgist recall @ lines 106-110]") {
 		t.Errorf("header = %q", strings.SplitN(res.Text, "\n", 2)[0])
 	}
 
@@ -127,7 +127,7 @@ func TestRecallLinesRangeAndPagination(t *testing.T) {
 	if !res.Truncated || res.NextAfterLine != 120 {
 		t.Fatalf("tiny budget res = %+v", res)
 	}
-	if !strings.Contains(res.Text, "continue: sqz recall abc123 --lines 121-130") {
+	if !strings.Contains(res.Text, "continue: outgist recall abc123 --lines 121-130") {
 		t.Errorf("missing pagination hint:\n%s", res.Text)
 	}
 }
@@ -150,7 +150,7 @@ func TestRecallGrepFTSWithContext(t *testing.T) {
 			t.Errorf("missing context %q in:\n%s", want, res.Text)
 		}
 	}
-	if !strings.HasPrefix(res.Text, "[sqz recall @ lines 99-101]") {
+	if !strings.HasPrefix(res.Text, "[outgist recall @ lines 99-101]") {
 		t.Errorf("header = %q", strings.SplitN(res.Text, "\n", 2)[0])
 	}
 
@@ -218,7 +218,7 @@ func TestRecallGrepMaxBytesPagination(t *testing.T) {
 	if res.NextAfterLine != 251 {
 		t.Fatalf("next after = %d, want 251\n%s", res.NextAfterLine, res.Text)
 	}
-	if !strings.Contains(res.Text, "continue: sqz recall abc123 --grep \"ERROR retry\" --after-line 251") {
+	if !strings.Contains(res.Text, "continue: outgist recall abc123 --grep \"ERROR retry\" --after-line 251") {
 		t.Errorf("missing continuation hint:\n%s", res.Text)
 	}
 	// Second page continues after the last included line.

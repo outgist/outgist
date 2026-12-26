@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sqz-dev/sqz/internal/config"
+	"github.com/outgist/outgist/internal/config"
 )
 
-const testKeyEnv = "SQZ_LLM_TEST_KEY"
+const testKeyEnv = "OUTGIST_LLM_TEST_KEY"
 
 func testLLM(base string, timeoutSec int) config.LLM {
 	return config.LLM{
@@ -67,16 +67,16 @@ func chatHandler(t *testing.T, capture *capturedRequest, status int, body string
 func TestPolishSuccess(t *testing.T) {
 	t.Setenv(testKeyEnv, "test-key-123")
 	var got capturedRequest
-	srv := httptest.NewServer(chatHandler(t, &got, http.StatusOK, okBody("[sqz abc123] polished\nomitted  3 lines\nfull     sqz recall abc123")))
+	srv := httptest.NewServer(chatHandler(t, &got, http.StatusOK, okBody("[outgist abc123] polished\nomitted  3 lines\nfull     outgist recall abc123")))
 	defer srv.Close()
 
-	digestText := "[sqz abc123] demo   exit 1   1.0 KB / 12 lines -> 120 B  (~88.0% cut)\nomitted  3 lines\nfull     sqz recall abc123 --lines 1-5"
+	digestText := "[outgist abc123] demo   exit 1   1.0 KB / 12 lines -> 120 B  (~88.0% cut)\nomitted  3 lines\nfull     outgist recall abc123 --lines 1-5"
 	raw := "raw line one\nraw line two\n"
 	out, ok, err := Polish(context.Background(), testLLM(srv.URL+"/v1/", 5), digestText, raw)
 	if err != nil || !ok {
 		t.Fatalf("Polish() = (%q, %v, %v), want ok", out, ok, err)
 	}
-	wantOut := "[sqz abc123] polished\nomitted  3 lines\nfull     sqz recall abc123\n"
+	wantOut := "[outgist abc123] polished\nomitted  3 lines\nfull     outgist recall abc123\n"
 	if out != wantOut {
 		t.Fatalf("out = %q, want %q", out, wantOut)
 	}

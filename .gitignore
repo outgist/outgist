@@ -3,12 +3,12 @@ bin/
 dist/
 *.exe
 
-# local sqz data / test homes
-.sqz-*/
-.sqz-test*/
-.sqz-demo/
-.sqz-big*/
-.sqz-prof*/
+# local outgist data / test homes
+.outgist-*/
+.outgist-test*/
+.outgist-demo/
+.outgist-big*/
+.outgist-prof*/
 
 # scratch files
 .tmp*

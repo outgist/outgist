@@ -1,21 +1,21 @@
-# sqz — 给编码 Agent 用的上下文压缩代理
+# outgist — 给编码 Agent 用的上下文压缩代理
 
-[![CI](https://github.com/sqz-dev/sqz/actions/workflows/ci.yml/badge.svg)](https://github.com/sqz-dev/sqz/actions/workflows/ci.yml)
+[![CI](https://github.com/outgist/outgist/actions/workflows/ci.yml/badge.svg)](https://github.com/outgist/outgist/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go)](go.mod)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![version](https://img.shields.io/badge/version-v0.1.0-blue)
 
 > **命令照常跑，Agent 只看到一份不超过 1500 token、保留全部关键事实的摘要；原文留在本地，一行 `recall` 取回任意片段。**
 
-`sqz` 是一个单二进制、零外网请求、纯 Go 的命令行工具和 MCP 服务器：它包住 `pytest` / `jest` / `go test` / `cargo` / `git diff` / `kubectl describe` 这类"话多"的命令，把 stdout + stderr 流式收下来，原文用 zstd 压缩存进本地 SQLite，然后输出一份确定性（不调 LLM）的结构化摘要——退出码、首条错误、失败用例的 `文件:行号`、汇总统计、原始字节数/行数、`run_id` 与召回提示一个都不少。
+`outgist` 是一个单二进制、零外网请求、纯 Go 的命令行工具和 MCP 服务器：它包住 `pytest` / `jest` / `go test` / `cargo` / `git diff` / `kubectl describe` 这类"话多"的命令，把 stdout + stderr 流式收下来，原文用 zstd 压缩存进本地 SQLite，然后输出一份确定性（不调 LLM）的结构化摘要——退出码、首条错误、失败用例的 `文件:行号`、汇总统计、原始字节数/行数、`run_id` 与召回提示一个都不少。
 
 ```
 原始 2.1 MB / 31,204 行  →  摘要 4.2 KB / ~1,400 tokens  →  原文 100% 留在本地
 ```
 
-- **不改工作方式**：`sqz run -- pytest -q`，或者作为 MCP 服务器给 Claude Code / Codex / 任意 MCP 客户端调用。
+- **不改工作方式**：`outgist run -- pytest -q`，或者作为 MCP 服务器给 Claude Code / Codex / 任意 MCP 客户端调用。
 - **摘要可复现**：纯确定性规则管线（归一化/脱敏/栈折叠/去重计数/测试解析/JSON 骨架/编译诊断/diff 摘要），同输入字节级一致。
-- **不丢信息**：原文 zstd 分块（64 KB）存 SQLite；`sqz recall <id> --grep / --lines` 按需取回，FTS5 索引信息行 + 全量流式扫描兜底。
+- **不丢信息**：原文 zstd 分块（64 KB）存 SQLite；`outgist recall <id> --grep / --lines` 按需取回，FTS5 索引信息行 + 全量流式扫描兜底。
 - **Windows 友好**：GBK/UTF-8 自动识别、CRLF、`\r` 进度条覆盖行、ANSI 转义序列全部处理；退出码与信号原样透传。
 
 ---
@@ -25,8 +25,8 @@
 对 `testdata/pytest_sample.txt`（965 行 / 54.4 KB 的 pytest 输出，含 12 个失败、876 行重复 warning）执行：
 
 ```console
-$ sqz run --label pytest -- ./bin/sqz.exe __replay --exit 1 testdata/pytest_sample.txt
-[sqz 429c3b] ./bin/sqz.exe __replay --exit 1 testdata/pytest_sample.txt   exit 1   54.4 KB / 965 lines -> 1.8 KB  (~96.6% cut, ~13.4k tokens saved)   66ms
+$ outgist run --label pytest -- ./bin/outgist.exe __replay --exit 1 testdata/pytest_sample.txt
+[outgist 429c3b] ./bin/outgist.exe __replay --exit 1 testdata/pytest_sample.txt   exit 1   54.4 KB / 965 lines -> 1.8 KB  (~96.6% cut, ~13.4k tokens saved)   66ms
 summary  12 failed, 340 passed, 8 warnings in 91.20s
 first_error  E AssertionError: expected 401, got 200
 failures (12 total; 1-12 of 12, format: file:line · test · message)
@@ -40,14 +40,14 @@ duplicates (876 repeated lines folded; top shown)
   ×180    C:/work/demo/pkg/legacy.py:12: DeprecationWarning: datetime.utcnow() is deprecated, ...
   ×340  tests/test_misc.py::test_case_000 PASSED [   0%]
 omitted  947 lines · 876 duplicate lines folded · 0 stack frames · 0 items not shown
-full     sqz recall 429c3b --grep "test_login_expired"   |   sqz recall 429c3b --lines 880-920
+full     outgist recall 429c3b --grep "test_login_expired"   |   outgist recall 429c3b --lines 880-920
 ```
 
 条数超预算时会自动截断并给出继续取回的提示；`--grep` 可以从压缩原文里精确取回（FTS5 索引信息行，未命中回退全量扫描）：
 
 ```console
-$ sqz recall 429c3b --grep "expected 401" -C 2
-[sqz recall @ lines 888-892, 951-955]  grep "expected 401" · 2 matches · run 429c3b
+$ outgist recall 429c3b --grep "expected 401" -C 2
+[outgist recall @ lines 888-892, 951-955]  grep "expected 401" · 2 matches · run 429c3b
 888 |         resp = client.get('/x')
 889 | >       assert resp.status_code == 401
 890 | E       AssertionError: expected 401, got 200
@@ -65,7 +65,7 @@ $ sqz recall 429c3b --grep "expected 401" -C 2
 
 ## 基准结果（300 例，可复现）
 
-`bench/` 用确定性生成器构造 300 个 fixture（9 类），每一个都**端到端跑真实二进制**（`sqz run` + 每个问题一次 `sqz recall`），并逐条校验 `required_facts` 正则与召回命中：
+`bench/` 用确定性生成器构造 300 个 fixture（9 类），每一个都**端到端跑真实二进制**（`outgist run` + 每个问题一次 `outgist recall`），并逐条校验 `required_facts` 正则与召回命中：
 
 | 指标 | 实测（300 例，budget=1500） | 设计验收线 |
 |---|---|---|
@@ -75,7 +75,7 @@ $ sqz recall 429c3b --grep "expected 401" -C 2
 | recall hit@1 / hit@3 | **100.0% / 100.0%**（587 / 587 问） | hit@3 ≥ 95% |
 | 退出码一致 | **300 / 300** | 100% |
 | 端到端时延 p50 / p95（含进程启动） | 163 ms / 194 ms | — |
-| sqz 内部处理开销 p50 / p95 | **17 ms / 42 ms** | p95 ≤ 40 ms |
+| outgist 内部处理开销 p50 / p95 | **17 ms / 42 ms** | p95 ≤ 40 ms |
 
 按类别（中位压缩率 / 事实覆盖 / hit@3 / 摘要 token p95）：
 
@@ -107,70 +107,70 @@ $ sqz recall 429c3b --grep "expected 401" -C 2
 **本地构建（当前推荐，仓库尚未发布 release）：**
 
 ```bash
-git clone <your-fork-or-this-repo> sqz && cd sqz
-go build -o bin/sqz ./cmd/sqz        # Windows 得到 bin/sqz.exe
-./bin/sqz --version
+git clone <your-fork-or-this-repo> outgist && cd outgist
+go build -o bin/outgist ./cmd/outgist        # Windows 得到 bin/outgist.exe
+./bin/outgist --version
 ```
 
 需要 Go **1.26+**（`modernc.org/sqlite` 与 `golang.org/x/text` 当前版本的要求；设计文档原写 Go 1.24，见差异说明）。
 
-发布后可用（`sqz-dev/sqz` 为占位命名空间，见 [docs/RELEASE.md](docs/RELEASE.md)）：
+发布后可用（仓库地址 `outgist/outgist`，推送仓库并打标签后生效，见 [docs/RELEASE.md](docs/RELEASE.md)）：
 
 ```bash
-go install github.com/sqz-dev/sqz/cmd/sqz@latest
-curl -fsSL https://raw.githubusercontent.com/sqz-dev/sqz/main/install.sh | sh   # Linux / macOS
-irm https://raw.githubusercontent.com/sqz-dev/sqz/main/install.ps1 | iex          # Windows
+go install github.com/outgist/outgist/cmd/outgist@latest
+curl -fsSL https://raw.githubusercontent.com/outgist/outgist/main/install.sh | sh   # Linux / macOS
+irm https://raw.githubusercontent.com/outgist/outgist/main/install.ps1 | iex          # Windows
 ```
 
 ## 快速开始
 
 ```bash
 # 1) 包装一条命令（注意 -- 之后的全部参数原样交给子进程）
-sqz run -- pytest -q
-sqz run --budget 800 --label diff -- git diff
-sqz run --timeout 600 -- npm test
+outgist run -- pytest -q
+outgist run --budget 800 --label diff -- git diff
+outgist run --timeout 600 -- npm test
 
 # 2) 看最近跑过什么
-sqz list
-sqz show 429c3b
+outgist list
+outgist show 429c3b
 
 # 3) 从原文里精确取回
-sqz recall 429c3b --grep "KeyError" -C 3
-sqz recall 429c3b --lines 12000-12060
-sqz recall 429c3b --grep "refund" --max-bytes 4000 --json   # 截断时会返回 next_after_line
+outgist recall 429c3b --grep "KeyError" -C 3
+outgist recall 429c3b --lines 12000-12060
+outgist recall 429c3b --grep "refund" --max-bytes 4000 --json   # 截断时会返回 next_after_line
 
 # 4) 省了多少
-sqz stats --since 7d
-sqz stats --md
+outgist stats --since 7d
+outgist stats --md
 
 # 5) 清理与自检
-sqz gc --older-than 14d
-sqz doctor
+outgist gc --older-than 14d
+outgist doctor
 ```
 
-退出码约定：`sqz run` 的退出码 = 子进程退出码；超时返回 `124`；被信号终止按 `128+N` 返回（数据库里记 `-N`）。`--raw` 完全透传 stdio、不捕获不落盘，留给 vim / less / REPL 等交互程序。
+退出码约定：`outgist run` 的退出码 = 子进程退出码；超时返回 `124`；被信号终止按 `128+N` 返回（数据库里记 `-N`）。`--raw` 完全透传 stdio、不捕获不落盘，留给 vim / less / REPL 等交互程序。
 
 ### 命令一览
 
 | 命令 | 说明 |
 |---|---|
-| `sqz run [--budget N] [--label L] [--raw] [--no-store] [--timeout S] [--llm] [--json] -- <cmd...>` | 运行并压缩输出；小输出（< 预算一半）直接透传；`--raw` 不捕获 |
-| `sqz recall <id> [--grep P] [--regex] [--lines A-B] [-C N] [--after-line N] [--max-bytes N] [--json]` | 看摘要 / grep 上下文 / 精确行号，支持翻页 |
-| `sqz list [-n 20]` | 最近运行（ID / 时间 / 退出码 / 类型 / 压缩率） |
-| `sqz show <id>` | 摘要 + 原文统计 + reducer 命中计数 |
-| `sqz stats [--since 7d] [--md]` | 累计节省、压缩率中位数、token p50/p95，可出 markdown 表 |
-| `sqz mcp` | stdio MCP 服务器（`run` / `recall` / `list_runs`） |
-| `sqz hook install <shell\|bash\|zsh\|powershell\|claude-code\|codex>` | 打印接入片段（只打印，不修改任何文件） |
-| `sqz gc [--older-than 14d] [--max-store-mb 500]` | 按天数与容量上限清理 run |
-| `sqz doctor` | 自检：数据目录、FTS5 往返、zstd、GBK 解码、ANSI/CR |
+| `outgist run [--budget N] [--label L] [--raw] [--no-store] [--timeout S] [--llm] [--json] -- <cmd...>` | 运行并压缩输出；小输出（< 预算一半）直接透传；`--raw` 不捕获 |
+| `outgist recall <id> [--grep P] [--regex] [--lines A-B] [-C N] [--after-line N] [--max-bytes N] [--json]` | 看摘要 / grep 上下文 / 精确行号，支持翻页 |
+| `outgist list [-n 20]` | 最近运行（ID / 时间 / 退出码 / 类型 / 压缩率） |
+| `outgist show <id>` | 摘要 + 原文统计 + reducer 命中计数 |
+| `outgist stats [--since 7d] [--md]` | 累计节省、压缩率中位数、token p50/p95，可出 markdown 表 |
+| `outgist mcp` | stdio MCP 服务器（`run` / `recall` / `list_runs`） |
+| `outgist hook install <shell\|bash\|zsh\|powershell\|claude-code\|codex>` | 打印接入片段（只打印，不修改任何文件） |
+| `outgist gc [--older-than 14d] [--max-store-mb 500]` | 按天数与容量上限清理 run |
+| `outgist doctor` | 自检：数据目录、FTS5 往返、zstd、GBK 解码、ANSI/CR |
 
-环境变量：`SQZ_HOME` 覆盖数据目录（默认 Windows `%LOCALAPPDATA%\sqz`、macOS `~/Library/Application Support/sqz`、Linux `~/.local/share/sqz`）；`SQZ_COMPRESS_TIMEOUT_MS` 调试用，覆盖摘要阶段的 3 秒上限。
+环境变量：`OUTGIST_HOME` 覆盖数据目录（默认 Windows `%LOCALAPPDATA%\outgist`、macOS `~/Library/Application Support/outgist`、Linux `~/.local/share/outgist`）；`OUTGIST_COMPRESS_TIMEOUT_MS` 调试用，覆盖摘要阶段的 3 秒上限。
 
 ## 接入编码 Agent（MCP）
 
 ```bash
 # Claude Code
-claude mcp add sqz -- sqz mcp
+claude mcp add outgist -- outgist mcp
 ```
 
 或写入任意 MCP 客户端的配置：
@@ -178,7 +178,7 @@ claude mcp add sqz -- sqz mcp
 ```json
 {
   "mcpServers": {
-    "sqz": { "command": "sqz", "args": ["mcp"] }
+    "outgist": { "command": "outgist", "args": ["mcp"] }
   }
 }
 ```
@@ -186,8 +186,8 @@ claude mcp add sqz -- sqz mcp
 Codex CLI（`~/.codex/config.toml`）：
 
 ```toml
-[mcp_servers.sqz]
-command = "sqz"
+[mcp_servers.outgist]
+command = "outgist"
 args = ["mcp"]
 ```
 
@@ -208,7 +208,7 @@ MCP 暴露 3 个工具：
 ## 工作原理
 
 ```
-调用方:  sqz run -- <cmd>                         MCP 客户端 (stdio JSON-RPC)
+调用方:  outgist run -- <cmd>                         MCP 客户端 (stdio JSON-RPC)
               │                                         │
               ▼                                         ▼
         runner：两路管道按行归并（stderr 行加 "[stderr] " 前缀），信号/超时/退出码透传
@@ -228,7 +228,7 @@ MCP 暴露 3 个工具：
                                                              ▼
                                           runs / digests / lines_fts 落库 → 输出摘要
                                                              ▲
-                               sqz recall <id> ── FTS5 候选（验证）→ 未命中则全量流式扫描
+                               outgist recall <id> ── FTS5 候选（验证）→ 未命中则全量流式扫描
 ```
 
 **8 个确定性 Reducer**（`internal/reducer/`）：
@@ -251,10 +251,10 @@ MCP 暴露 3 个工具：
 ## 隐私与安全
 
 - **默认零网络请求**：只有显式 `--llm` 且配置 `llm.enabled = true` 时才会调用你配置的 OpenAI 兼容接口；代码里 `net/http` 只出现在 `internal/llm`。
-- **数据只在本地**：`~/.sqz`（或 `%LOCALAPPDATA%\sqz` / `$SQZ_HOME`）下的 `sqz.db`；目录 0700、数据库 0600（Windows 上权限位不生效，由用户目录 ACL 保护）。
+- **数据只在本地**：`~/.outgist`（或 `%LOCALAPPDATA%\outgist` / `$OUTGIST_HOME`）下的 `outgist.db`；目录 0700、数据库 0600（Windows 上权限位不生效，由用户目录 ACL 保护）。
 - **摘要会进入 Agent 上下文**（可能被发往模型服务商）：R2 只覆盖常见密钥形状（`sk-*`、`ghp_*`、`AKIA*`、`password=`、`token=`、`api_key=`、`Bearer`、`Basic`、URL 内凭据）。**不要把生产密钥打进日志**；不确定时用 `--no-store`（只留摘要不留原文）或 `--raw`。
 - **原文不脱敏**：`recall` 返回的是本地原始输出（含密钥）。`--no-store` 时不保存原文，`recall` 只能看摘要。
-- 摘要里的数字/ID 都来自原文；`sqz` 不包含任何分析 SDK、遥测或自动更新。
+- 摘要里的数字/ID 都来自原文；`outgist` 不包含任何分析 SDK、遥测或自动更新。
 
 ## 已知限制与与设计的差距（v0.1.0）
 
@@ -281,7 +281,7 @@ MCP 暴露 3 个工具：
 go test ./...                         # 单元 / 集成测试（含 GBK、超时、MCP 协议、recall 翻页）
 go vet ./...
 go run ./bench -cases 20 -check bench/baseline.json    # 基准门禁：压缩率/事实覆盖/召回下降 >2pp 即失败
-go run ./bench -bin ./bin/sqz -md bench/report.md -json bench/results.json   # 全量 300 例
+go run ./bench -bin ./bin/outgist -md bench/report.md -json bench/results.json   # 全量 300 例
 go run ./bench -write-cases bench/cases.jsonl          # 只导出 300 条用例标注
 ```
 
@@ -290,7 +290,7 @@ go run ./bench -write-cases bench/cases.jsonl          # 只导出 300 条用例
 目录结构：
 
 ```
-cmd/sqz/               入口（含可选 CPU profile：SQZ_CPUPROFILE）
+cmd/outgist/               入口（含可选 CPU profile：OUTGIST_CPUPROFILE）
 internal/cli/          cobra 子命令
 internal/engine/       一次 run 的编排（spool → blobs → reducer → digest → store）
 internal/runner/       supervisor：两路管道、信号、超时、退出码（unix/windows 分文件）

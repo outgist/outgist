@@ -2,16 +2,16 @@
 # Builds single static binaries (CGO_ENABLED=0) for linux/darwin/windows x amd64/arm64.
 version: 2
 
-project_name: sqz
+project_name: outgist
 
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - id: sqz
-    main: ./cmd/sqz
-    binary: sqz
+  - id: outgist
+    main: ./cmd/outgist
+    binary: outgist
     env:
       - CGO_ENABLED=0
     goos:
@@ -24,10 +24,10 @@ builds:
     ts:
       - false
     ldflags:
-      - -s -w -X github.com/sqz-dev/sqz/internal/version.Version={{ .Version }} -X github.com/sqz-dev/sqz/internal/version.Commit={{ .ShortCommit }} -X github.com/sqz-dev/sqz/internal/version.Date={{ .Date }}
+      - -s -w -X github.com/outgist/outgist/internal/version.Version={{ .Version }} -X github.com/outgist/outgist/internal/version.Commit={{ .ShortCommit }} -X github.com/outgist/outgist/internal/version.Date={{ .Date }}
 
 archives:
-  - id: sqz
+  - id: outgist
     formats:
       - tar.gz
     format_overrides:
@@ -71,4 +71,4 @@ release:
   draft: false
   prerelease: auto
   footer: |
-    **Full Changelog**: https://github.com/sqz-dev/sqz/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/outgist/outgist/compare/{{ .PreviousTag }}...{{ .Tag }}

@@ -1,5 +1,5 @@
-// Command bench runs the sqz benchmark corpus end to end: it generates
-// deterministic fixtures, drives the real sqz binary (run + recall), checks
+// Command bench runs the outgist benchmark corpus end to end: it generates
+// deterministic fixtures, drives the real outgist binary (run + recall), checks
 // must-keep facts against regexes, evaluates recall hit@1 / hit@3, and prints
 // or writes a summary. See bench/README section in docs/BENCHMARK.md.
 package main
@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-// RunOutput mirrors the subset of `sqz run --json` the harness needs.
+// RunOutput mirrors the subset of `outgist run --json` the harness needs.
 type RunOutput struct {
 	ID         string `json:"id"`
 	ExitCode   int    `json:"exit_code"`
@@ -41,7 +41,7 @@ type RunOutput struct {
 	Stored     bool   `json:"stored"`
 }
 
-// RecallOutput mirrors `sqz recall --json`.
+// RecallOutput mirrors `outgist recall --json`.
 type RecallOutput struct {
 	ID      string `json:"id"`
 	Mode    string `json:"mode"`
@@ -157,12 +157,12 @@ func moduleRoot() (string, error) {
 }
 
 func buildBinary(root, workDir string) (string, error) {
-	name := "sqz"
+	name := "outgist"
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
 	out := filepath.Join(workDir, name)
-	cmd := exec.Command("go", "build", "-o", out, "./cmd/sqz")
+	cmd := exec.Command("go", "build", "-o", out, "./cmd/outgist")
 	cmd.Dir = root
 	cmd.Stdout = os.Stderr
 	cmd.Stderr = os.Stderr
@@ -253,8 +253,8 @@ func runCase(bin, root, fixtureDir string, env []string, budget int, c Case, idx
 	res.TokensOut = ro.TokensOut
 	res.ChildMs = ro.DurationMs
 	res.ExitOK = ro.ExitCode == c.ExitCode
-	// Processing overhead inside sqz: wall time measured by sqz itself minus the
-	// child's runtime. This excludes OS process creation of the sqz binary,
+	// Processing overhead inside outgist: wall time measured by outgist itself minus the
+	// child's runtime. This excludes OS process creation of the outgist binary,
 	// which is captured separately by LatencyMs.
 	if ro.WallMs > 0 && ro.WallMs >= ro.DurationMs {
 		res.OverheadMs = float64(ro.WallMs - ro.DurationMs)
@@ -510,7 +510,7 @@ func fmtBytes(n int64) string {
 
 func renderMarkdown(s Summary, results []CaseResult) string {
 	var b strings.Builder
-	b.WriteString("# sqz benchmark report\n\n")
+	b.WriteString("# outgist benchmark report\n\n")
 	fmt.Fprintf(&b, "Generated: %s · cases: %d · digest budget: %d tokens · platform: %s/%s · Go: %s\n\n",
 		s.GeneratedAt, s.Cases, s.Budget, runtime.GOOS, runtime.GOARCH, runtime.Version())
 
@@ -526,7 +526,7 @@ func renderMarkdown(s Summary, results []CaseResult) string {
 	fmt.Fprintf(&b, "| recall hit@1 / hit@3 | %s / %s (%d / %d) |\n", fmtPct(s.Hit1Pct), fmtPct(s.Hit3Pct), s.Hit3, s.QuestionsTotal)
 	fmt.Fprintf(&b, "| exit code fidelity | %s (%d / %d) |\n", fmtPct(s.ExitOKPct), s.ExitOK, s.Cases-s.Errors)
 	fmt.Fprintf(&b, "| end-to-end latency p50 / p95 | %.1f ms / %.1f ms |\n", s.P50LatencyMs, s.P95LatencyMs)
-	fmt.Fprintf(&b, "| sqz overhead p50 / p95 | %.1f ms / %.1f ms (p95 %.1f%% of child time) |\n", s.P50OverheadMs, s.P95OverheadMs, s.OverheadPctP95)
+	fmt.Fprintf(&b, "| outgist overhead p50 / p95 | %.1f ms / %.1f ms (p95 %.1f%% of child time) |\n", s.P50OverheadMs, s.P95OverheadMs, s.OverheadPctP95)
 	fmt.Fprintf(&b, "| non-digest modes | %d |\n", s.NonDigestModes)
 	fmt.Fprintf(&b, "| errors | %d |\n\n", s.Errors)
 
@@ -540,10 +540,10 @@ func renderMarkdown(s Summary, results []CaseResult) string {
 	}
 	b.WriteString("\n## Method\n\n")
 	b.WriteString("- Every case is generated deterministically by `bench/corpus.go` (synthetic but shaped after real pytest, jest, go test, cargo, rustc, Python/Java/Node stacks, git diffs, JSON API responses, kubectl describe and Chinese/GBK logs).\n")
-	b.WriteString("- Each case is executed end to end: `sqz run --budget N --json -- sqz __replay --exit <code> <fixture>`; the digest is then checked against per-case required-fact regexes, and every recall question is answered through `sqz recall <id> --grep ... --json`.\n")
+	b.WriteString("- Each case is executed end to end: `outgist run --budget N --json -- outgist __replay --exit <code> <fixture>`; the digest is then checked against per-case required-fact regexes, and every recall question is answered through `outgist recall <id> --grep ... --json`.\n")
 	b.WriteString("- `cut = 1 - digest_bytes / raw_bytes` where raw bytes are the child's original output bytes (GBK bytes for GBK cases) and digest bytes are UTF-8.\n")
 	b.WriteString("- `hit@1` requires the expected line to be the first returned match; `hit@3` allows it to be among the first three matches.\n")
-	b.WriteString("- `overhead = wall_ms (measured inside sqz around the run) - child duration`; it covers ingest, zstd compression, SQLite writes, reducer pipeline, digest rendering and FTS indexing. `end-to-end latency` additionally includes OS process creation of the sqz binary and is dominated by process startup when the wrapped command is short.\n")
+	b.WriteString("- `overhead = wall_ms (measured inside outgist around the run) - child duration`; it covers ingest, zstd compression, SQLite writes, reducer pipeline, digest rendering and FTS indexing. `end-to-end latency` additionally includes OS process creation of the outgist binary and is dominated by process startup when the wrapped command is short.\n")
 	b.WriteString("- Token counts use the built-in heuristic (`±15%`). Memory (RSS) is not measured by this harness.\n")
 
 	// Misses section.
@@ -592,15 +592,15 @@ func checkBaseline(cur, base Summary) []string {
 }
 
 func main() {
-	binFlag := flag.String("bin", "", "path to the sqz binary (built automatically when empty)")
+	binFlag := flag.String("bin", "", "path to the outgist binary (built automatically when empty)")
 	nCases := flag.Int("cases", 0, "number of cases to run (0 = all 300; small values pick evenly across categories)")
-	budget := flag.Int("budget", 1500, "digest token budget passed to sqz run")
+	budget := flag.Int("budget", 1500, "digest token budget passed to outgist run")
 	jsonOut := flag.String("json", "", "write full results JSON to this path")
 	mdOut := flag.String("md", "", "write the markdown report to this path")
 	writeCases := flag.String("write-cases", "", "write case metadata JSONL to this path")
 	baselineOut := flag.String("baseline", "", "write the summary baseline JSON to this path")
 	checkPath := flag.String("check", "", "compare this run against a baseline JSON and exit 1 on regression")
-	keep := flag.Bool("keep", false, "keep the temporary fixtures and SQZ_HOME directory")
+	keep := flag.Bool("keep", false, "keep the temporary fixtures and OUTGIST_HOME directory")
 	verbose := flag.Bool("v", false, "print one line per case")
 	flag.Parse()
 
@@ -648,7 +648,7 @@ func main() {
 		}
 	}
 
-	workDir, err := os.MkdirTemp("", "sqz-bench-*")
+	workDir, err := os.MkdirTemp("", "outgist-bench-*")
 	if err != nil {
 		fatal("temp dir: %v", err)
 	}
@@ -665,13 +665,13 @@ func main() {
 	if err := os.MkdirAll(home, 0o755); err != nil {
 		fatal("mkdir home: %v", err)
 	}
-	env := append(os.Environ(), "SQZ_HOME="+home)
+	env := append(os.Environ(), "OUTGIST_HOME="+home)
 
 	bin := *binFlag
 	if bin == "" {
 		bin, err = buildBinary(root, workDir)
 		if err != nil {
-			fatal("build sqz: %v", err)
+			fatal("build outgist: %v", err)
 		}
 	}
 	if abs, aerr := filepath.Abs(bin); aerr == nil {
@@ -681,7 +681,7 @@ func main() {
 	// Warm up the database and OS caches once (not measured).
 	_, _, _ = runCmd(root, env, 30*time.Second, bin, "run", "--", bin, "__replay", "--exit", "0", filepath.Join(fixtureDir, "warmup.out"))
 
-	fmt.Printf("sqz bench: %d cases, budget %d tokens, bin %s\n", len(selected), *budget, bin)
+	fmt.Printf("outgist bench: %d cases, budget %d tokens, bin %s\n", len(selected), *budget, bin)
 	startAll := time.Now()
 	results := make([]CaseResult, 0, len(selected))
 	for i, c := range selected {

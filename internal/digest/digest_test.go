@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sqz-dev/sqz/internal/reducer"
-	"github.com/sqz-dev/sqz/internal/token"
+	"github.com/outgist/outgist/internal/reducer"
+	"github.com/outgist/outgist/internal/token"
 )
 
 func loadFindings(t *testing.T, name, kind string) (*reducer.Findings, string) {
@@ -42,7 +42,7 @@ func TestRenderPytestDigest(t *testing.T) {
 		t.Fatalf("missing facts: %v\n%s", out.FactsMissing, out.Body)
 	}
 	for _, want := range []string{
-		"[sqz 7f3a2c] pytest -q   exit 1",
+		"[outgist 7f3a2c] pytest -q   exit 1",
 		"summary  12 failed, 340 passed, 8 warnings in 91.20s",
 		"first_error  ",
 		"failures (12 total; 1-12 of 12, format: file:line · test · message)",
@@ -51,8 +51,8 @@ func TestRenderPytestDigest(t *testing.T) {
 		"AssertionError: expected 401, got 200",
 		"omitted  ",
 		"duplicate lines folded",
-		"sqz recall 7f3a2c --grep \"test_login_expired\"",
-		"sqz recall 7f3a2c --lines ",
+		"outgist recall 7f3a2c --grep \"test_login_expired\"",
+		"outgist recall 7f3a2c --lines ",
 		"(~", "% cut",
 	} {
 		if !strings.Contains(out.Body, want) {
@@ -92,7 +92,7 @@ func TestRenderSmallBudget(t *testing.T) {
 		if limit := budget + budget/10; out.DigestTokens > limit {
 			t.Errorf("budget %d: digest tokens %d exceed 110%% limit %d", budget, out.DigestTokens, limit)
 		}
-		if !strings.Contains(out.Body, "omitted  ") || !strings.Contains(out.Body, "sqz recall 7f3a2c") {
+		if !strings.Contains(out.Body, "omitted  ") || !strings.Contains(out.Body, "outgist recall 7f3a2c") {
 			t.Errorf("budget %d: footer/recall missing", budget)
 		}
 		if !strings.Contains(out.Body, "exit 1") {
@@ -162,7 +162,7 @@ func TestVerifyDetectsMissingFacts(t *testing.T) {
 	}{
 		{"exit", func(b string) string { return strings.Replace(b, "exit 1", "exit 9", 1) }, "exit_code"},
 		{"omitted", func(b string) string { return strings.Replace(b, "\nomitted  ", "\nremoved  ", 1) }, "omitted_marker"},
-		{"recall", func(b string) string { return strings.ReplaceAll(b, "sqz recall 7f3a2c", "sqz fetch 7f3a2c") }, "recall_hint"},
+		{"recall", func(b string) string { return strings.ReplaceAll(b, "outgist recall 7f3a2c", "outgist fetch 7f3a2c") }, "recall_hint"},
 		{"summary", func(b string) string { return strings.Replace(b, "12 failed, 340 passed", "99 failed, 0 passed", 1) }, "summary_line"},
 		{"location", func(b string) string { return strings.ReplaceAll(b, "tests/test_auth.py:45", "tests/other.py:1") }, "location"},
 	}
@@ -261,10 +261,10 @@ func TestRenderTimeoutNoteAndExitCode(t *testing.T) {
 }
 
 func TestVerifyEmptyFacts(t *testing.T) {
-	body := "[sqz abcdef] cmd   exit 0   10 B / 1 lines -> 5 B  (~50.0% cut, ~0 tokens saved)   1ms\n"
+	body := "[outgist abcdef] cmd   exit 0   10 B / 1 lines -> 5 B  (~50.0% cut, ~0 tokens saved)   1ms\n"
 	body += "summary  all good\n"
 	body += "omitted  0 lines · 0 duplicate lines folded · 0 stack frames · 0 items not shown\n"
-	body += "full     sqz recall abcdef --lines 1-1\n"
+	body += "full     outgist recall abcdef --lines 1-1\n"
 	f := Facts{RunID: "abcdef", ExitCode: 0, SummaryLine: "all good", DurationMs: 1, RawBytes: 10, RawLines: 1}
 	if missing := Verify(body, f); len(missing) != 0 {
 		t.Fatalf("unexpected missing: %v", missing)

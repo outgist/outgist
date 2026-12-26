@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sqz-dev/sqz/internal/config"
-	"github.com/sqz-dev/sqz/internal/engine"
-	"github.com/sqz-dev/sqz/internal/recall"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/config"
+	"github.com/outgist/outgist/internal/engine"
+	"github.com/outgist/outgist/internal/recall"
+	"github.com/outgist/outgist/internal/store"
 )
 
 // Options configures the server.
@@ -101,7 +101,7 @@ func Serve(ctx context.Context, opt Options) error {
 
 	write := func(resp rpcResponse) {
 		if err := enc.Encode(resp); err != nil {
-			fmt.Fprintf(opt.Log, "sqz mcp: write error: %v\n", err)
+			fmt.Fprintf(opt.Log, "outgist mcp: write error: %v\n", err)
 		}
 	}
 
@@ -178,11 +178,11 @@ func (s *server) handleInitialize(params json.RawMessage) any {
 			"tools": map[string]any{"listChanged": false},
 		},
 		"serverInfo": map[string]any{
-			"name":    "sqz",
-			"title":   "sqz — context compressor for coding agents",
+			"name":    "outgist",
+			"title":   "outgist — context compressor for coding agents",
 			"version": s.opt.Version,
 		},
-		"instructions": "sqz compresses noisy command output. Call run to execute a command and receive a compact digest with an id. " +
+		"instructions": "outgist compresses noisy command output. Call run to execute a command and receive a compact digest with an id. " +
 			"The full output is stored locally. Do NOT re-run a failing command to see more output; call recall with the id first.",
 	}
 }

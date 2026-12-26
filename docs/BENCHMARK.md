@@ -1,6 +1,6 @@
 # 基准测试说明（BENCHMARK）
 
-> 所有数字都来自本仓库的 `bench/` 驱动与当前 `bin/sqz` 的真实端到端执行；原始数据见 `bench/results.json`、`bench/report.md`、`bench/cases.jsonl`、`bench/baseline.json`。
+> 所有数字都来自本仓库的 `bench/` 驱动与当前 `bin/outgist` 的真实端到端执行；原始数据见 `bench/results.json`、`bench/report.md`、`bench/cases.jsonl`、`bench/baseline.json`。
 
 ## 1. 语料构成（300 例，确定性生成）
 
@@ -20,26 +20,26 @@
 | JSON | 20 | 40–700 项的 `{meta, pagination, data:[...]}` 或根数组；含中文长简介、嵌套对象、数组 | 5 例根数组 |
 | kubectl describe | 20 | pod 详情（CrashLoopBackOff / OOMKilled / 重启次数 / 大量 annotations）+ 60–220 行 Events | — |
 | 中文日志（UTF-8） | 20 | 带时间戳的 `信息/警告/错误` 日志，重复同步行、库存不足警告、订单处理失败错误 + 异常堆栈，末行 `共处理 N 条订单，失败 M 条` | 500–2300 行 |
-| 中文日志（GBK） | 20 | 同上，文件字节用 GBK 编码（输出经真实管道传给 sqz） | 同上 |
+| 中文日志（GBK） | 20 | 同上，文件字节用 GBK 编码（输出经真实管道传给 outgist） | 同上 |
 
 每个 case 的标注（`bench/cases.jsonl`）：
 
-- `required_facts`: 对摘要文本的正则列表。**所有 case 都带 4 条基础契约**（头部行含退出码/字节/行数/压缩率/token 节省/耗时、`omitted` 行、`sqz recall` 提示、exit 精确值），再加 2–4 条 case 特有的事实（汇总行原文、首个 `file:line`、首个失败测试名/首个错误消息、关键计数、诊断分组头等）。总计 **2114 条**。
+- `required_facts`: 对摘要文本的正则列表。**所有 case 都带 4 条基础契约**（头部行含退出码/字节/行数/压缩率/token 节省/耗时、`omitted` 行、`outgist recall` 提示、exit 精确值），再加 2–4 条 case 特有的事实（汇总行原文、首个 `file:line`、首个失败测试名/首个错误消息、关键计数、诊断分组头等）。总计 **2114 条**。
 - `questions`: 1–3 个召回问题 `{grep, expected_lines}`。`expected_lines` 是生成器记录的行号集合（该 grep 在原文里所有可接受的答案行）。
 - `exit_code`: 子进程应返回的退出码，由 `__replay --exit N` 真实返回。
 
 ## 2. 单例执行方式
 
 ```
-sqz run --budget 1500 --json -- <abs path to sqz> __replay --exit <case.exit_code> <fixture file>
+outgist run --budget 1500 --json -- <abs path to outgist> __replay --exit <case.exit_code> <fixture file>
 ```
 
-- 每次都是独立的 `sqz` 进程 + 一个真实子进程（`sqz __replay` 把夹具字节写到 stdout 并以指定码退出）。无 mock、无进程内调用。
+- 每次都是独立的 `outgist` 进程 + 一个真实子进程（`outgist __replay` 把夹具字节写到 stdout 并以指定码退出）。无 mock、无进程内调用。
 - 解析 `--json` 输出得到 `id/mode/kind/bytes_in/bytes_out/tokens_in/tokens_out/duration_ms/wall_ms/truncated/digest`。
 - **事实检查**：`required_facts` 每条正则对 `digest` 求值，命中即得分。
-- **召回检查**：每个问题执行 `sqz recall <id> --grep <grep> --json --max-bytes 8192`，解析 `matches`。`hit@1` = 第一个返回的匹配行在 `expected_lines` 中；`hit@3` = 前三个匹配行中至少一个在 `expected_lines` 中。
+- **召回检查**：每个问题执行 `outgist recall <id> --grep <grep> --json --max-bytes 8192`，解析 `matches`。`hit@1` = 第一个返回的匹配行在 `expected_lines` 中；`hit@3` = 前三个匹配行中至少一个在 `expected_lines` 中。
 - **压缩率**：`cut = 1 - bytes_out / raw_bytes`，`raw_bytes` 是夹具原始字节数（GBK case 为 GBK 字节数），`bytes_out` 是 UTF-8 摘要字节数。
-- **开销**：`overhead_ms = wall_ms - duration_ms`。`wall_ms` 由 sqz 自己在 `engine.Run` 入口/出口计时（覆盖 ingest、zstd、SQLite 写入、FTS 索引、reducer、渲染、落库），`duration_ms` 是子进程运行时长。**不含**操作系统创建 sqz 进程的时间；后者体现在 `latency_ms`（bench 侧墙钟）。
+- **开销**：`overhead_ms = wall_ms - duration_ms`。`wall_ms` 由 outgist 自己在 `engine.Run` 入口/出口计时（覆盖 ingest、zstd、SQLite 写入、FTS 索引、reducer、渲染、落库），`duration_ms` 是子进程运行时长。**不含**操作系统创建 outgist 进程的时间；后者体现在 `latency_ms`（bench 侧墙钟）。
 - token 为内置启发式估算（ASCII/4 + 非 ASCII×0.75，±15%）。
 
 ## 3. 结果（300 例，budget=1500，Windows 11 / amd64 / Go 1.27.5）
@@ -57,7 +57,7 @@ sqz run --budget 1500 --json -- <abs path to sqz> __replay --exit <case.exit_cod
 | recall hit@1 / hit@3 | **100.00% / 100.00%**（587 / 587） |
 | 退出码一致 | 300 / 300 |
 | 端到端时延 p50 / p95（含进程创建） | 163.4 ms / 193.7 ms |
-| sqz 内部开销 p50 / p95 | **17.0 ms / 42.1 ms**（p95 占子进程耗时 63.3%） |
+| outgist 内部开销 p50 / p95 | **17.0 ms / 42.1 ms**（p95 占子进程耗时 63.3%） |
 
 ### 3.2 分类别
 
@@ -81,7 +81,7 @@ sqz run --budget 1500 --json -- <abs path to sqz> __replay --exit <case.exit_cod
 
 ### 3.3 大输出与内存
 
-| 输入 | 子进程耗时 | sqz wall | 结果 | 峰值内存（采样） |
+| 输入 | 子进程耗时 | outgist wall | 结果 | 峰值内存（采样） |
 |---|---:|---:|---|---:|
 | 10 MB 中文日志（116k 行，预算 1500） | 117 ms | 591 ms | digest：1,408 B / 354 tokens，3 秒内 | — |
 | 80 MB 中文日志（971k 行，预算 1500） | 517 ms | 3,827 ms → 触发 3 s 上限 | passthrough：首尾环形缓冲 524,342 B / ~131k tokens（失败原因：摘要阶段超时） | 33.7 MB |
@@ -107,9 +107,9 @@ sqz run --budget 1500 --json -- <abs path to sqz> __replay --exit <case.exit_cod
 ## 5. 复现
 
 ```bash
-go build -o bin/sqz ./cmd/sqz
-go run ./bench -bin ./bin/sqz -md bench/report.md -json bench/results.json   # 全量，Windows 本机约 1m40s
-go run ./bench -bin ./bin/sqz -write-cases bench/cases.jsonl                 # 仅导出 300 条标注
+go build -o bin/outgist ./cmd/outgist
+go run ./bench -bin ./bin/outgist -md bench/report.md -json bench/results.json   # 全量，Windows 本机约 1m40s
+go run ./bench -bin ./bin/outgist -write-cases bench/cases.jsonl                 # 仅导出 300 条标注
 go run ./bench -cases 20 -baseline bench/baseline.json                       # 生成 20 例门禁基线
 go run ./bench -check bench/baseline.json                                    # CI 门禁：自动跑基线 case 数
 ```
@@ -125,7 +125,7 @@ go run ./bench -check bench/baseline.json                                    # C
 2. **召回问题是生成的**：grep 词与期望行由同一生成器给出，100% 命中率主要证明"存储 → FTS/扫描 → 翻页 → 输出"链路可靠与偏移量正确，不代表真实 agent 的提问分布。真实查询里常见的模糊需求（"哪个文件导致超时"）需要多步 recall，本 harness 不评估。
 3. **token 为估算**：没有接入真实 tokenizer；英文/代码通常高估 0–10%，中文约 ±15%。
 4. **没有任务成功率 A/B**：没有真实模型调用，无法验证"摘要 vs 截断/原文"对修 bug 成功率的影响。
-5. **未测并发**：多个 sqz 进程同时写同一个 DB 只靠 WAL + `busy_timeout=2000` 兜底，没有压力测试。
+5. **未测并发**：多个 outgist 进程同时写同一个 DB 只靠 WAL + `busy_timeout=2000` 兜底，没有压力测试。
 6. **信号/超时**：超时逻辑在 `engine_test.go` 用真实子进程测了两次（timeout → 124），Unix 信号转发与 `-signal` 记录没有做自动化真实信号注入测试（Linux CI 上也未跑）。
 7. **大输出**：只有 10 MB / 80 MB 两个中文日志样本；没有 1 GB 端到端。
 

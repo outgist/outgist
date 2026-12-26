@@ -1,7 +1,7 @@
 // Package engine wires the pieces together for one captured run: spawn the
 // child, ingest output to a spool, persist compressed blobs, run the reducer
 // pipeline, render a digest and update the run record. Every failure inside
-// sqz degrades to fallback output and never changes the child's exit code.
+// outgist degrades to fallback output and never changes the child's exit code.
 package engine
 
 import (
@@ -17,15 +17,15 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/sqz-dev/sqz/internal/classify"
-	"github.com/sqz-dev/sqz/internal/config"
-	"github.com/sqz-dev/sqz/internal/digest"
-	"github.com/sqz-dev/sqz/internal/ingest"
-	"github.com/sqz-dev/sqz/internal/llm"
-	"github.com/sqz-dev/sqz/internal/reducer"
-	"github.com/sqz-dev/sqz/internal/runner"
-	"github.com/sqz-dev/sqz/internal/store"
-	"github.com/sqz-dev/sqz/internal/token"
+	"github.com/outgist/outgist/internal/classify"
+	"github.com/outgist/outgist/internal/config"
+	"github.com/outgist/outgist/internal/digest"
+	"github.com/outgist/outgist/internal/ingest"
+	"github.com/outgist/outgist/internal/llm"
+	"github.com/outgist/outgist/internal/reducer"
+	"github.com/outgist/outgist/internal/runner"
+	"github.com/outgist/outgist/internal/store"
+	"github.com/outgist/outgist/internal/token"
 )
 
 // Options controls one engine run.
@@ -262,7 +262,7 @@ func Run(ctx context.Context, opt Options) *Result {
 		res.DigestBytes = len(data)
 		res.DigestTokens = token.EstimateBytes(data)
 		res.FactsJSON = "{}"
-		marker := fmt.Sprintf("[sqz] binary output (%d bytes) passed through untouched; original not stored\n", len(data))
+		marker := fmt.Sprintf("[outgist] binary output (%d bytes) passed through untouched; original not stored\n", len(data))
 		finish("raw", "binary", marker, len(data), res.DigestTokens, map[string]int64{"binary": 1})
 		res.WallMs = time.Since(startWall).Milliseconds()
 		return res
@@ -305,9 +305,9 @@ func Run(ctx context.Context, opt Options) *Result {
 		}
 		digestBody := body
 		if opt.ForceRaw && len(body) > 1<<20 {
-			digestBody = fmt.Sprintf("[sqz] raw output (%d bytes) captured; original stored for recall\n", len(body))
+			digestBody = fmt.Sprintf("[outgist] raw output (%d bytes) captured; original stored for recall\n", len(body))
 			if opt.NoStore {
-				digestBody = fmt.Sprintf("[sqz] raw output (%d bytes) captured; original not stored (--no-store)\n", len(body))
+				digestBody = fmt.Sprintf("[outgist] raw output (%d bytes) captured; original not stored (--no-store)\n", len(body))
 			}
 		}
 		res.FactsJSON = "{}"
@@ -525,7 +525,7 @@ func Run(ctx context.Context, opt Options) *Result {
 			}
 		}
 	}
-	facts.RecallHintOK = strings.Contains(body, "sqz recall "+runID)
+	facts.RecallHintOK = strings.Contains(body, "outgist recall "+runID)
 	facts.OmittedMarker = strings.Contains(body, "\nomitted  ")
 
 	fjb, _ := json.Marshal(facts)
@@ -553,9 +553,9 @@ func Run(ctx context.Context, opt Options) *Result {
 var errPassCanceled = errors.New("digest pipeline canceled")
 
 // pass2Timeout is the design's 3 second cap on the compression phase. The
-// SQZ_COMPRESS_TIMEOUT_MS environment variable overrides it for experiments.
+// OUTGIST_COMPRESS_TIMEOUT_MS environment variable overrides it for experiments.
 func pass2Timeout() time.Duration {
-	if v := os.Getenv("SQZ_COMPRESS_TIMEOUT_MS"); v != "" {
+	if v := os.Getenv("OUTGIST_COMPRESS_TIMEOUT_MS"); v != "" {
 		if n, err := strconv.Atoi(v); err == nil && n >= 50 {
 			return time.Duration(n) * time.Millisecond
 		}

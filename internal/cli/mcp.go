@@ -6,8 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/mcp"
-	"github.com/sqz-dev/sqz/internal/version"
+	"github.com/outgist/outgist/internal/mcp"
+	"github.com/outgist/outgist/internal/version"
 )
 
 func (a *app) mcpCmd() *cobra.Command {
@@ -23,15 +23,15 @@ Tools:
   recall      fetch the digest, grep or line range from a stored run
   list_runs   list recent runs with ids and compression ratios
 
-Add it to an MCP client with e.g.:  claude mcp add sqz -- sqz mcp`,
+Add it to an MCP client with e.g.:  claude mcp add outgist -- outgist mcp`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if a.cfgErr != nil {
-				fmt.Fprintf(os.Stderr, "sqz mcp: warning: config: %v (using defaults)\n", a.cfgErr)
+				fmt.Fprintf(os.Stderr, "outgist mcp: warning: config: %v (using defaults)\n", a.cfgErr)
 			}
 			st, err := a.openStore()
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "sqz mcp: warning: %v; history disabled\n", err)
+				fmt.Fprintf(os.Stderr, "outgist mcp: warning: %v; history disabled\n", err)
 				st = nil
 			} else {
 				defer st.Close()

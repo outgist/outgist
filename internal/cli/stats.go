@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/stats"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/stats"
+	"github.com/outgist/outgist/internal/store"
 )
 
 func (a *app) statsCmd() *cobra.Command {
@@ -54,7 +54,7 @@ func (a *app) statsCmd() *cobra.Command {
 			}
 			fmt.Fprint(out, stats.RenderText(sum, label))
 			if sum.Runs == 0 {
-				fmt.Fprintln(out, "  (no runs recorded yet; try: sqz run -- <command>)")
+				fmt.Fprintln(out, "  (no runs recorded yet; try: outgist run -- <command>)")
 			}
 			return nil
 		},

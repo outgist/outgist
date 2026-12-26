@@ -1,4 +1,4 @@
-// Package cli implements the sqz command line interface.
+// Package cli implements the outgist command line interface.
 package cli
 
 import (
@@ -11,9 +11,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/config"
-	"github.com/sqz-dev/sqz/internal/store"
-	"github.com/sqz-dev/sqz/internal/version"
+	"github.com/outgist/outgist/internal/config"
+	"github.com/outgist/outgist/internal/store"
+	"github.com/outgist/outgist/internal/version"
 )
 
 type app struct {
@@ -40,7 +40,7 @@ func Execute() int {
 		if errors.As(err, &ee) {
 			return ee.Code
 		}
-		fmt.Fprintln(os.Stderr, "sqz: "+err.Error())
+		fmt.Fprintln(os.Stderr, "outgist: "+err.Error())
 		return 1
 	}
 	return 0
@@ -48,18 +48,18 @@ func Execute() int {
 
 func (a *app) rootCmd() *cobra.Command {
 	root := &cobra.Command{
-		Use:   "sqz",
+		Use:   "outgist",
 		Short: "Context compressor for coding agents",
-		Long: `sqz runs a command, streams its output to a local SQLite store, and prints a
+		Long: `outgist runs a command, streams its output to a local SQLite store, and prints a
 compact digest (at most the token budget, default 1500) that keeps the exit
 code, first error, file:line locations, summary counts, original size and a
 recall hint. The complete output stays on this machine and can be fetched with
-"sqz recall".
+"outgist recall".
 
 Typical use:
-  sqz run -- pytest -q
-  sqz recall 7f3a2c --grep "test_login_expired" -C 3
-  sqz mcp`,
+  outgist run -- pytest -q
+  outgist recall 7f3a2c --grep "test_login_expired" -C 3
+  outgist mcp`,
 		Version:       version.String(),
 		SilenceUsage:  true,
 		SilenceErrors: true,
@@ -80,7 +80,7 @@ Typical use:
 			return nil
 		},
 	}
-	root.PersistentFlags().StringVar(&a.homeFlag, "home", "", "data directory (default: $SQZ_HOME or the per-OS user data dir)")
+	root.PersistentFlags().StringVar(&a.homeFlag, "home", "", "data directory (default: $OUTGIST_HOME or the per-OS user data dir)")
 	root.SetOut(os.Stdout)
 	root.SetErr(os.Stderr)
 	root.AddCommand(

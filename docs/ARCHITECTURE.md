@@ -1,12 +1,12 @@
-# sqz 架构说明（v0.1.0 实现版）
+# outgist 架构说明（v0.1.0 实现版）
 
-> 对应设计文档《sqz — 项目架构与实施方案 v1.0》。本文记录**实际实现**的结构、流程、关键决策，以及实现与设计稿不一致的地方。
+> 对应设计文档《outgist — 项目架构与实施方案 v1.0》。本文记录**实际实现**的结构、流程、关键决策，以及实现与设计稿不一致的地方。
 
 ## 1. 包结构与对应关系
 
 | 设计稿目录 | 实现 | 说明 |
 |---|---|---|
-| `cmd/sqz/main.go` | `cmd/sqz/main.go` | 入口；支持 `SQZ_CPUPROFILE` 生成 CPU profile |
+| `cmd/outgist/main.go` | `cmd/outgist/main.go` | 入口；支持 `OUTGIST_CPUPROFILE` 生成 CPU profile |
 | `internal/cli` | `internal/cli` | cobra 子命令：run / recall / list / show / stats / mcp / hook / gc / doctor + 隐藏的 `__replay`（benchmark 夹具回放） |
 | `internal/runner` | `internal/runner` | 子进程监管：`runner.go` + `proc_unix.go` / `proc_windows.go`（build tag 分平台） |
 | `internal/ingest` | `internal/ingest` | 64KB 缓冲读行、spool 文件、stderr 归并打标、首尾 256KB 环形缓冲、token 估算累计 |
@@ -93,7 +93,7 @@ engine.Run
 头部格式固定：
 
 ```
-[sqz <id>] <cmd ≤64 字符>   exit <code>   <raw 人类可读> / <行数> lines -> <digest 大小>  (~<cut>% cut, ~<saved> tokens saved)   <耗时>
+[outgist <id>] <cmd ≤64 字符>   exit <code>   <raw 人类可读> / <行数> lines -> <digest 大小>  (~<cut>% cut, ~<saved> tokens saved)   <耗时>
 ```
 
 - 头部是自指的（包含 digest 字节数与 token 数），用不动点迭代 8 次收敛。
@@ -103,8 +103,8 @@ engine.Run
   多行项目（栈块、diff 文件+hunk）作为整体加入；放不下则整块跳过并计入 hidden。`failures` 最多列 25 条、`diagnostics` 最多 30 行、`diff` 最多 40 个文件且仅 churn 前 3 显示前 4 个 hunk、`json` 最多 90 行。
 - 页脚固定两行：
   `omitted  <未在摘要中呈现的原始行数> lines · <折叠行数> duplicate lines folded · <栈省略帧> stack frames · <未展示条目> items not shown [· <N> long lines truncated]`
-  `full     sqz recall <id> --grep "<hint>"   |   sqz recall <id> --lines <a>-<b>`
-- **8 项契约事实**由 `digest.Verify` 检查：退出码、首条错误（脱敏并截到 240 rune）、首个 `file:line`、汇总行（脱敏并截到 380 rune）、耗时、`[sqz <id>]`、`sqz recall <id>`、`\nomitted  ` 行、原始字节/行数。渲染后若仍缺项，会插入 `location` / `summary` / `first_error` 修复行（可能略超预算并置 `budget_realloc`）。
+  `full     outgist recall <id> --grep "<hint>"   |   outgist recall <id> --lines <a>-<b>`
+- **8 项契约事实**由 `digest.Verify` 检查：退出码、首条错误（脱敏并截到 240 rune）、首个 `file:line`、汇总行（脱敏并截到 380 rune）、耗时、`[outgist <id>]`、`outgist recall <id>`、`\nomitted  ` 行、原始字节/行数。渲染后若仍缺项，会插入 `location` / `summary` / `first_error` 修复行（可能略超预算并置 `budget_realloc`）。
 - 渲染后若仍 > 预算，最多重试 3 次收紧内容预算；300 例基准实测最大 860 tokens（远低于 1500）。
 - R2 脱敏只在渲染时应用（头部 cmd、hint、所有区块文本都过一遍），`Redact` 幂等；原文与 FTS 保留原样。
 
@@ -121,9 +121,9 @@ engine.Run
 
 ## 5. 存储与召回
 
-### 5.1 SQLite（`$SQZ_HOME/sqz.db`，WAL，`busy_timeout=2000`，`synchronous=NORMAL`，单连接）
+### 5.1 SQLite（`$OUTGIST_HOME/outgist.db`，WAL，`busy_timeout=2000`，`synchronous=NORMAL`，单连接）
 
-Schema 与设计稿 §4 完全一致（`runs` / `blobs` / `lines_fts` / `digests` / `meta`，`lines_fts` 为 FTS5 虚表，`run_id`、`line_no` 为 UNINDEXED，`unicode61`）。`modernc.org/sqlite v1.64.0`（SQLite 3.54.1）**内置 FTS5**，已在 `store_test.go`、`sqz doctor`（建表 + 插入 + MATCH 往返）与本机实测验证；若某平台建表失败，会自动降级为 `fts=false`，召回只用全量扫描。
+Schema 与设计稿 §4 完全一致（`runs` / `blobs` / `lines_fts` / `digests` / `meta`，`lines_fts` 为 FTS5 虚表，`run_id`、`line_no` 为 UNINDEXED，`unicode61`）。`modernc.org/sqlite v1.64.0`（SQLite 3.54.1）**内置 FTS5**，已在 `store_test.go`、`outgist doctor`（建表 + 插入 + MATCH 往返）与本机实测验证；若某平台建表失败，会自动降级为 `fts=false`，召回只用全量扫描。
 
 - 写入顺序：`runs` 初始行 → `blobs`（一个事务，每 64KB 一块，`INSERT OR REPLACE`）→ pass 2 期间每 400 条信息行一个事务写 `lines_fts` → `digests`（UPSERT）→ `runs` 终态更新。FTS 写入失败只警告并停止索引，不影响摘要。
 - GC：`DeleteRuns` 在单事务内删除 `blobs`、`lines_fts`（按 `run_id` DELETE）、`digests`、`runs`；`GC(now, maxAge, maxStoreBytes)` 先按时间删，再按压缩后 blob 总量（`SUM(LENGTH(zdata))`）从最旧开始删。
@@ -132,27 +132,27 @@ Schema 与设计稿 §4 完全一致（`runs` / `blobs` / `lines_fts` / `digests
 ### 5.2 Recall 两条路径
 
 - **摘要**：`--grep` 与 `--lines` 都未给 → 返回 `digests.body`。
-- **行区间**：流式解压 blob、按行号收集 `[start,end]`（`--after-line` 会抬高 start），组装时按 `maxBytes`（默认 8192）截断并输出 `... [truncated at N bytes; continue: sqz recall <id> --lines a-b]`。
+- **行区间**：流式解压 blob、按行号收集 `[start,end]`（`--after-line` 会抬高 start），组装时按 `maxBytes`（默认 8192）截断并输出 `... [truncated at N bytes; continue: outgist recall <id> --lines a-b]`。
 - **grep**（大小写不敏感子串；`--regex` 强制全量扫描）：
   - 路径 A：`SearchFTS` 取候选行号（FTS5 phrase 查询，最多 1000 条）→ 流式读 blob 只取这些行的原始文本做**子串验证**（FTS 分词命中不等于子串命中）→ 验证通过的集合视为“已知匹配行”，再流式扫描一次收集带 `-C` 上下文的块；
   - 路径 B：FTS 无候选、验证为空、`--regex`、或 FTS 报错 → 单遍流式匹配 + 环形上下文缓冲，直接产出匹配与合并后的块；
-  - 输出带行号 `行号 | 文本`，头部 `[sqz recall @ lines a-b, c-d]  grep "..." · N matches · run <id>`；按 `maxBytes` 截断时给出 `--after-line` 续页提示；`--json` 返回 `{id, mode, text, matches, lines, total_matches, truncated, next_after_line?}`。
+  - 输出带行号 `行号 | 文本`，头部 `[outgist recall @ lines a-b, c-d]  grep "..." · N matches · run <id>`；按 `maxBytes` 截断时给出 `--after-line` 续页提示；`--json` 返回 `{id, mode, text, matches, lines, total_matches, truncated, next_after_line?}`。
 - 限制/边界：单行输出截到 8000 rune 并标注 `…[line clipped]`；扫描在收集量超过 `2×maxBytes+16KB` 后提前结束（输出必然已截断）；`--no-store` 或二进制 run 没有 blob，`recall` 的 grep/行模式返回 `mode=unavailable` 并附摘要。
 - **FTS 完整性说明**：FTS 只索引信息行；若某词**同时**出现在信息行与非信息行，FTS 命中并验证成功后会走路径 A，返回的是信息行上的匹配（非信息行上的同词行不会出现在这次结果里）。要强制全量扫描可用 `--regex`（如 `--regex --grep "literal.text"`，注意转义）或等 FTS 未命中时自动回退。这是设计稿“FTS 命中即定位区间”的直接后果，文档如实记录。
 
 ## 6. 退出码、信号、超时
 
-- 正常退出：`sqz run` 进程退出码 = 子进程退出码（CLI `engine.ExitCodeForProcess`）。
+- 正常退出：`outgist run` 进程退出码 = 子进程退出码（CLI `engine.ExitCodeForProcess`）。
 - 超时：杀掉子进程（组）→ 结果退出码 124；即使输出很小也强制进入 digest 模式，摘要里有 `note  timed out after ...` 与 `exit 124`。
 - Unix 信号：首次 `SIGINT`/`SIGTERM` 转发给子进程组（`Setpgid` 后 `kill(-pid, sig)`），第二次强杀；子进程若被信号终止，数据库记 `-signal`，CLI 映射为 `128+signal`。
 - Windows：`os.Interrupt` → `Process.Kill()`；没有实现 `GenerateConsoleCtrlEvent` 透传（差异项）。CTRL_CLOSE 等控制台事件未处理。
-- `--raw`：直接继承 stdio，`sqz` 不触碰输出、不建 run 记录。
+- `--raw`：直接继承 stdio，`outgist` 不触碰输出、不建 run 记录。
 
 ## 7. 性能：现状、瓶颈与后续方向
 
 实测（Windows 本机，预算 1500）：
 
-| 场景 | 子进程耗时 | sqz 内部 wall | 结果 |
+| 场景 | 子进程耗时 | outgist 内部 wall | 结果 |
 |---|---:|---:|---|
 | 300 例基准（中位 50KB 左右） | ~70–120 ms | 中位 17 ms / p95 42 ms | 摘要 |
 | 10 MB 中文日志（116k 行） | 117 ms | 591 ms | 摘要（1.4 KB） |
@@ -168,7 +168,7 @@ Schema 与设计稿 §4 完全一致（`runs` / `blobs` / `lines_fts` / `digests
 
 - 每行仍有 `Sanitize`（逐 rune）、`strings.ToLower`、3–4 次 `containsAny`（约 50 个子串线性扫描）、`DedupeKey` 的 `Fields/Join`；80 MB 级别 3.8s 的耗时主要在这里。方向：字节级 ASCII 快路径、单遍多模式匹配（trie/AC）、按字节切片延迟解码、每行分配复用。
 - `zstd` 编码 + SQLite 写入在 10 MB 上约占 200 ms；可以批量提交、并发编码。
-- 3 秒上限（`pass2Timeout`，可用 `SQZ_COMPRESS_TIMEOUT_MS` 覆盖）按设计稿实现，因此**超出吞吐预算的输出会降级为环形缓冲透传**而不是继续跑。设计稿“1 GB < 3 秒”在本实现上不成立，属于明确的未达标项。
+- 3 秒上限（`pass2Timeout`，可用 `OUTGIST_COMPRESS_TIMEOUT_MS` 覆盖）按设计稿实现，因此**超出吞吐预算的输出会降级为环形缓冲透传**而不是继续跑。设计稿“1 GB < 3 秒”在本实现上不成立，属于明确的未达标项。
 
 ## 8. 关键实现决策补充（与 ADR D1–D7 的对应）
 
@@ -188,5 +188,5 @@ Schema 与设计稿 §4 完全一致（`runs` / `blobs` / `lines_fts` / `digests
 - 二进制判定：任一行含 NUL 字节即视为二进制；整条流原样透传、不落原文，只写一条 run 记录与标记摘要。
 - 超长单行：ingest 阶段按 4 MB 拆分（不破坏 UTF-8 边界）；摘要阶段 R1 截到 2000 rune 并在页脚注明 `N long lines truncated`。
 - MCP 的 `run` 使用 `cmd /C` / `sh -c` 执行整条命令字符串；`stdout` 只写协议消息，日志走 `stderr`；请求串行处理。
-- 配置：`$SQZ_HOME/config.toml`（`budget_tokens`、`index_max_lines`、`retention_days`、`max_store_mb`、`default_timeout_sec`、`[llm]`）；配置文件损坏时 `run` 仍用默认值继续（打印警告），其他子命令报错。
+- 配置：`$OUTGIST_HOME/config.toml`（`budget_tokens`、`index_max_lines`、`retention_days`、`max_store_mb`、`default_timeout_sec`、`[llm]`）；配置文件损坏时 `run` 仍用默认值继续（打印警告），其他子命令报错。
 - 未实现（v0.1 明确不做 / 留待后续）：`--exact-token`（tiktoken）、`--json-path`、`--stdin`、hook 自动写入配置、Windows 控制台 Ctrl 事件透传、向量检索、Web UI、真实 LLM 联调。

@@ -27,7 +27,7 @@ func TestOpenSchemaAndFTS(t *testing.T) {
 	if !st.HasFTS() {
 		t.Fatal("FTS5 virtual table was not created")
 	}
-	if _, err := os.Stat(filepath.Join(dir, "sqz.db")); err != nil {
+	if _, err := os.Stat(filepath.Join(dir, "outgist.db")); err != nil {
 		t.Fatalf("db file missing: %v", err)
 	}
 	var ver string

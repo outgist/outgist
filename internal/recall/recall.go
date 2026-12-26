@@ -13,8 +13,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sqz-dev/sqz/internal/encoding"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/encoding"
+	"github.com/outgist/outgist/internal/store"
 )
 
 // Options parameterises a recall request.
@@ -95,7 +95,7 @@ func Recall(ctx context.Context, st *store.Store, opt Options) (*Result, error) 
 	}
 	if !has {
 		body, _, _ := st.GetDigest(ctx, opt.ID)
-		note := fmt.Sprintf("[sqz recall] original output for run %s was not stored (--no-store or binary output); showing digest only\n", opt.ID)
+		note := fmt.Sprintf("[outgist recall] original output for run %s was not stored (--no-store or binary output); showing digest only\n", opt.ID)
 		if body != "" {
 			note += "\n" + body
 		}
@@ -171,7 +171,7 @@ func rangeStr(a, b int) string {
 	return fmt.Sprintf("%d-%d", a, b)
 }
 
-// linesRecall implements "sqz recall <id> --lines A-B".
+// linesRecall implements "outgist recall <id> --lines A-B".
 func linesRecall(ctx context.Context, st *store.Store, opt Options) (*Result, error) {
 	start := opt.StartLine
 	if start <= 0 {
@@ -216,17 +216,17 @@ func linesRecall(ctx context.Context, st *store.Store, opt Options) (*Result, er
 	}
 
 	if len(collected) == 0 {
-		text := fmt.Sprintf("[sqz recall @ lines 0]  no lines in requested range (run has %d lines or range starts past end) · run %s\n", no, opt.ID)
+		text := fmt.Sprintf("[outgist recall @ lines 0]  no lines in requested range (run has %d lines or range starts past end) · run %s\n", no, opt.ID)
 		return &Result{ID: opt.ID, Mode: "lines", Text: text, Note: "no lines in range"}, nil
 	}
 
 	actualEnd := collected[len(collected)-1].No
 	id := opt.ID
 	footer := func(lastNo int) string {
-		return fmt.Sprintf("... [truncated at %d bytes; continue: sqz recall %s --lines %d-%d]", opt.MaxBytes, id, lastNo+1, actualEnd)
+		return fmt.Sprintf("... [truncated at %d bytes; continue: outgist recall %s --lines %d-%d]", opt.MaxBytes, id, lastNo+1, actualEnd)
 	}
 	lines, ranges, lastNo, truncated := assemble([][]gLine{collected}, opt.MaxBytes, footer)
-	header := fmt.Sprintf("[sqz recall @ lines %s]  run %s", strings.Join(ranges, ", "), id)
+	header := fmt.Sprintf("[outgist recall @ lines %s]  run %s", strings.Join(ranges, ", "), id)
 	text := header + "\n" + strings.Join(lines, "\n") + "\n"
 
 	matches := make([]Match, 0, len(collected))
@@ -458,7 +458,7 @@ func grepRecall(ctx context.Context, st *store.Store, opt Options) (*Result, err
 	}
 
 	if len(matches) == 0 {
-		text := fmt.Sprintf("[sqz recall @ 0 matches]  grep %q · run %s (searched %d lines)\n", term, opt.ID, total)
+		text := fmt.Sprintf("[outgist recall @ 0 matches]  grep %q · run %s (searched %d lines)\n", term, opt.ID, total)
 		return &Result{ID: opt.ID, Mode: "grep", Text: text, Note: "no matches"}, nil
 	}
 
@@ -468,10 +468,10 @@ func grepRecall(ctx context.Context, st *store.Store, opt Options) (*Result, err
 		contextFlag = fmt.Sprintf(" -C %d", opt.Context)
 	}
 	footer := func(lastNo int) string {
-		return fmt.Sprintf("... [truncated at %d bytes; continue: sqz recall %s --grep %q%s --after-line %d]", opt.MaxBytes, id, term, contextFlag, lastNo)
+		return fmt.Sprintf("... [truncated at %d bytes; continue: outgist recall %s --grep %q%s --after-line %d]", opt.MaxBytes, id, term, contextFlag, lastNo)
 	}
 	lines, ranges, lastNo, truncated := assemble(blocks, opt.MaxBytes, footer)
-	header := fmt.Sprintf("[sqz recall @ lines %s]  grep %q · %d matches · run %s", strings.Join(ranges, ", "), term, len(matches), id)
+	header := fmt.Sprintf("[outgist recall @ lines %s]  grep %q · %d matches · run %s", strings.Join(ranges, ", "), term, len(matches), id)
 	text := header + "\n" + strings.Join(lines, "\n") + "\n"
 
 	emitted := make(map[int]bool, len(matches))

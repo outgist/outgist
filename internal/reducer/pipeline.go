@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sqz-dev/sqz/internal/encoding"
+	"github.com/outgist/outgist/internal/encoding"
 )
 
 // Config configures a Pipeline run.

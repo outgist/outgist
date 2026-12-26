@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/store"
 )
 
 func TestAggregate(t *testing.T) {
@@ -48,7 +48,7 @@ func TestAggregate(t *testing.T) {
 		}
 	}
 	txt := RenderText(s, "last 7d")
-	for _, want := range []string{"sqz stats  (last 7d)", "runs           4", "median cut     90.0%", "kinds"} {
+	for _, want := range []string{"outgist stats  (last 7d)", "runs           4", "median cut     90.0%", "kinds"} {
 		if !strings.Contains(txt, want) {
 			t.Errorf("text missing %q:\n%s", want, txt)
 		}

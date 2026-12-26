@@ -33,7 +33,7 @@ func (a *app) listCmd() *cobra.Command {
 			}
 			out := cmd.OutOrStdout()
 			if len(runs) == 0 {
-				fmt.Fprintln(out, "no runs recorded yet. Try: sqz run -- <command>")
+				fmt.Fprintln(out, "no runs recorded yet. Try: outgist run -- <command>")
 				return nil
 			}
 			tw := tabwriter.NewWriter(out, 0, 4, 2, ' ', 0)

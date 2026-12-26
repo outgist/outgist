@@ -1,6 +1,6 @@
 package reducer
 
-import "github.com/sqz-dev/sqz/internal/encoding"
+import "github.com/outgist/outgist/internal/encoding"
 
 // R1 — normalisation. Strip ANSI control sequences, resolve carriage-return
 // overwrite animations to their final state, unify line endings, drop control

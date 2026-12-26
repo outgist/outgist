@@ -10,8 +10,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/engine"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/engine"
+	"github.com/outgist/outgist/internal/store"
 )
 
 type runJSONView struct {
@@ -50,13 +50,13 @@ func (a *app) runCmd() *cobra.Command {
 tagged with "[stderr] "), stores the original output compressed locally, and
 prints a digest of at most --budget tokens.
 
-The exit code of sqz equals the exit code of COMMAND (124 on --timeout, 128+N
+The exit code of outgist equals the exit code of COMMAND (124 on --timeout, 128+N
 when terminated by signal N). Small outputs (below half the budget) are passed
 through unchanged. Use --raw to bypass capture entirely for interactive tools.`,
 		Args: cobra.ArbitraryArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {
-				return errors.New("no command given; usage: sqz run [flags] -- <command> [args...]")
+				return errors.New("no command given; usage: outgist run [flags] -- <command> [args...]")
 			}
 			if raw && jsonOut {
 				return errors.New("--raw and --json cannot be combined")
@@ -65,7 +65,7 @@ through unchanged. Use --raw to bypass capture entirely for interactive tools.`,
 				return errors.New("--timeout must be >= 0")
 			}
 			if a.cfgErr != nil {
-				fmt.Fprintf(os.Stderr, "sqz: warning: config: %v (using defaults)\n", a.cfgErr)
+				fmt.Fprintf(os.Stderr, "outgist: warning: config: %v (using defaults)\n", a.cfgErr)
 			}
 
 			timeoutSec := timeoutS
@@ -79,7 +79,7 @@ through unchanged. Use --raw to bypass capture entirely for interactive tools.`,
 
 			st, stErr := a.openStore()
 			if stErr != nil {
-				fmt.Fprintf(os.Stderr, "sqz: warning: %v; running without history\n", stErr)
+				fmt.Fprintf(os.Stderr, "outgist: warning: %v; running without history\n", stErr)
 				st = nil
 			} else {
 				defer st.Close()
@@ -99,10 +99,10 @@ through unchanged. Use --raw to bypass capture entirely for interactive tools.`,
 			}
 			res := engine.Run(cmd.Context(), opt)
 			for _, w := range res.Warnings {
-				fmt.Fprintln(os.Stderr, "sqz: warning: "+w)
+				fmt.Fprintln(os.Stderr, "outgist: warning: "+w)
 			}
 			if res.StartErr != nil {
-				fmt.Fprintf(os.Stderr, "sqz: failed to start %q: %v\n", args[0], res.StartErr)
+				fmt.Fprintf(os.Stderr, "outgist: failed to start %q: %v\n", args[0], res.StartErr)
 				return &ExitError{Code: 127}
 			}
 

@@ -7,66 +7,66 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const snippetShell = `# --- sqz shell aliases (bash / zsh) -----------------------------------------
-# Add to ~/.bashrc or ~/.zshrc, or print with: sqz hook install shell
-# Wrapped commands still run exactly as before; sqz only compresses what the
+const snippetShell = `# --- outgist shell aliases (bash / zsh) -----------------------------------------
+# Add to ~/.bashrc or ~/.zshrc, or print with: outgist hook install shell
+# Wrapped commands still run exactly as before; outgist only compresses what the
 # terminal (or coding agent) sees.
 
-sq() { sqz run -- "$@"; }
+og() { outgist run -- "$@"; }
 
-alias pytest='sqz run --label pytest -- pytest'
-alias jest='sqz run --label jest -- jest'
-alias gotest='sqz run --label gotest -- go test ./...'
-alias gd='sqz run --label diff -- git diff'
-alias kubectl='sqz run --label kubectl -- kubectl'
+alias pytest='outgist run --label pytest -- pytest'
+alias jest='outgist run --label jest -- jest'
+alias gotest='outgist run --label gotest -- go test ./...'
+alias gd='outgist run --label diff -- git diff'
+alias kubectl='outgist run --label kubectl -- kubectl'
 
 # Not sure? Prefix any noisy command once:
-#   sqz run -- npm test
+#   outgist run -- npm test
 # For interactive programs (editors, pagers, REPLs) bypass capture:
-#   sqz run --raw -- vim file.go   (or just run them normally)
+#   outgist run --raw -- vim file.go   (or just run them normally)
 `
 
-const snippetPowerShell = `# --- sqz shell aliases (PowerShell) -----------------------------------------
-# Add to $PROFILE, or print with: sqz hook install powershell
+const snippetPowerShell = `# --- outgist shell aliases (PowerShell) -----------------------------------------
+# Add to $PROFILE, or print with: outgist hook install powershell
 
-function sq { sqz run -- @args }
-function pytest { sqz run --label pytest -- pytest @args }
-function jest { sqz run --label jest -- jest @args }
-function gd { sqz run --label diff -- git diff @args }
+function og { outgist run -- @args }
+function pytest { outgist run --label pytest -- pytest @args }
+function jest { outgist run --label jest -- jest @args }
+function gd { outgist run --label diff -- git diff @args }
 `
 
 const snippetClaudeCode = `# --- Claude Code / MCP clients ----------------------------------------------
-# Preferred: expose sqz as an MCP server (tools: run, recall, list_runs).
+# Preferred: expose outgist as an MCP server (tools: run, recall, list_runs).
 # The tool descriptions tell the model to call recall instead of re-running.
 
 # CLI shortcut:
-claude mcp add sqz -- sqz mcp
+claude mcp add outgist -- outgist mcp
 
 # Or commit a project-scoped .mcp.json:
 {
   "mcpServers": {
-    "sqz": {
-      "command": "sqz",
+    "outgist": {
+      "command": "outgist",
       "args": ["mcp"]
     }
   }
 }
 
 # If you prefer the CLI wrapper in Bash, wrap noisy commands with:
-#   sqz run -- pytest -q
+#   outgist run -- pytest -q
 # Client hooks that rewrite tool arguments are not universally available;
 # when in doubt use the MCP server above.
 `
 
 const snippetCodex = `# --- Codex CLI ---------------------------------------------------------------
-# Add to ~/.codex/config.toml (or a project config) to expose sqz as MCP:
+# Add to ~/.codex/config.toml (or a project config) to expose outgist as MCP:
 
-[mcp_servers.sqz]
-command = "sqz"
+[mcp_servers.outgist]
+command = "outgist"
 args = ["mcp"]
 
-# Then ask the agent to run tests through the sqz tools, or use:
-#   sqz run -- pytest -q
+# Then ask the agent to run tests through the outgist tools, or use:
+#   outgist run -- pytest -q
 `
 
 func (a *app) hookCmd() *cobra.Command {
@@ -76,7 +76,7 @@ func (a *app) hookCmd() *cobra.Command {
 		Long: `Print (never write) ready-to-paste integration snippets.
 
 Targets:
-  shell | bash | zsh     shell aliases and a generic "sq" wrapper
+  shell | bash | zsh     shell aliases and a generic "og" wrapper
   powershell             PowerShell function aliases
   claude-code            Claude Code MCP setup (.mcp.json + command)
   codex                  Codex CLI MCP config snippet`,

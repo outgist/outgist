@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/sqz-dev/sqz/internal/reducer"
-	"github.com/sqz-dev/sqz/internal/token"
+	"github.com/outgist/outgist/internal/reducer"
+	"github.com/outgist/outgist/internal/token"
 )
 
 type block struct {
@@ -236,9 +236,9 @@ func (rc *renderCtx) buildBlocks() []*block {
 		}
 		b.more = func(hidden int) string {
 			if hint != "" {
-				return fmt.Sprintf("  ... +%d more failures; sqz recall %s --grep %q", hidden, id, hint)
+				return fmt.Sprintf("  ... +%d more failures; outgist recall %s --grep %q", hidden, id, hint)
 			}
-			return fmt.Sprintf("  ... +%d more failures; sqz recall %s --lines 1-200", hidden, id)
+			return fmt.Sprintf("  ... +%d more failures; outgist recall %s --lines 1-200", hidden, id)
 		}
 		blocks = append(blocks, b)
 	}
@@ -273,7 +273,7 @@ func (rc *renderCtx) buildBlocks() []*block {
 			return fmt.Sprintf("diagnostics (%d total in %d files; grouped by file)", f.DiagTotal, len(f.Diags))
 		}
 		b.more = func(hidden int) string {
-			return fmt.Sprintf("  ... +%d more diagnostic lines; sqz recall %s --grep %q", hidden, id, "error")
+			return fmt.Sprintf("  ... +%d more diagnostic lines; outgist recall %s --grep %q", hidden, id, "error")
 		}
 		blocks = append(blocks, b)
 	}
@@ -313,7 +313,7 @@ func (rc *renderCtx) buildBlocks() []*block {
 				return fmt.Sprintf("stack (kept top 3 + bottom 8 frames per block, workspace frames always kept; %d %s)", f.StackBlocks, plural(f.StackBlocks, "block"))
 			}
 			b.more = func(hidden int) string {
-				return fmt.Sprintf("  ... +%d more stack %s; sqz recall %s --lines %d-%d", hidden, plural(hidden, "block"), id, rc.lineA, rc.lineB)
+				return fmt.Sprintf("  ... +%d more stack %s; outgist recall %s --lines %d-%d", hidden, plural(hidden, "block"), id, rc.lineA, rc.lineB)
 			}
 			blocks = append(blocks, b)
 		}
@@ -365,7 +365,7 @@ func (rc *renderCtx) buildBlocks() []*block {
 			return fmt.Sprintf("diff (%d files changed, +%d -%d; hunks shown for top 3 files by churn)", d.TotalFiles, d.TotalAdded, d.TotalRemoved)
 		}
 		b.more = func(hidden int) string {
-			return fmt.Sprintf("  ... +%d more files; sqz recall %s --lines %d-%d", hidden, id, rc.lineA, rc.lineB)
+			return fmt.Sprintf("  ... +%d more files; outgist recall %s --lines %d-%d", hidden, id, rc.lineA, rc.lineB)
 		}
 		blocks = append(blocks, b)
 	}
@@ -387,7 +387,7 @@ func (rc *renderCtx) buildBlocks() []*block {
 				return "json (shape: depth <= 3, arrays show length + first item fields, strings cut at 200 chars)"
 			}
 			b.more = func(hidden int) string {
-				return fmt.Sprintf("  ... +%d more shape lines; use sqz recall %s --grep to inspect raw JSON", hidden, id)
+				return fmt.Sprintf("  ... +%d more shape lines; use outgist recall %s --grep to inspect raw JSON", hidden, id)
 			}
 			blocks = append(blocks, b)
 		}
@@ -436,7 +436,7 @@ func (rc *renderCtx) buildBlocks() []*block {
 			n := len(items)
 			b := &block{name: "notes", prio: prio, items: items, totals: n}
 			b.headerFor = func(shown int) string {
-				return fmt.Sprintf("notes (key error/warning lines; line numbers via sqz recall %s --grep)", id)
+				return fmt.Sprintf("notes (key error/warning lines; line numbers via outgist recall %s --grep)", id)
 			}
 			blocks = append(blocks, b)
 		}
@@ -522,9 +522,9 @@ func (rc *renderCtx) buildFooter(omitted int64, hidden int) []string {
 	}
 	var full string
 	if hint := rc.recallHint(); hint != "" {
-		full = fmt.Sprintf("full     sqz recall %s --grep %q   |   sqz recall %s --lines %s", rc.id, hint, rc.id, rc.lineRange())
+		full = fmt.Sprintf("full     outgist recall %s --grep %q   |   outgist recall %s --lines %s", rc.id, hint, rc.id, rc.lineRange())
 	} else {
-		full = fmt.Sprintf("full     sqz recall %s --lines %s", rc.id, rc.lineRange())
+		full = fmt.Sprintf("full     outgist recall %s --lines %s", rc.id, rc.lineRange())
 	}
 	return []string{om, full}
 }
@@ -545,7 +545,7 @@ func (rc *renderCtx) makeHeader(digestBytes int64, digestTokens int) string {
 	}
 	tokPart := fmt.Sprintf("(~%.1f%% cut, ~%s tokens saved)", cut, humanTokens(saved))
 	dur := formatDuration(rc.in.DurationMs)
-	return fmt.Sprintf("[sqz %s] %s   %s   %s -> %s  %s   %s", rc.id, rc.cmd, exitPart, sizePart, humanBytes(digestBytes), tokPart, dur)
+	return fmt.Sprintf("[outgist %s] %s   %s   %s -> %s  %s   %s", rc.id, rc.cmd, exitPart, sizePart, humanBytes(digestBytes), tokPart, dur)
 }
 
 func (rc *renderCtx) blockCost(blk *block, k int) int {
@@ -741,7 +741,7 @@ func Render(in Input) Output {
 		}
 	}
 
-	facts.RecallHintOK = strings.Contains(body, "sqz recall "+rc.id)
+	facts.RecallHintOK = strings.Contains(body, "outgist recall "+rc.id)
 	facts.OmittedMarker = strings.Contains(body, "\nomitted  ")
 
 	shownFailures := 0

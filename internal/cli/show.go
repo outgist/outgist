@@ -10,7 +10,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/store"
 )
 
 func (a *app) showCmd() *cobra.Command {
@@ -29,7 +29,7 @@ func (a *app) showCmd() *cobra.Command {
 			run, err := st.GetRun(cmd.Context(), id)
 			if err != nil {
 				if errors.Is(err, store.ErrNotFound) {
-					return fmt.Errorf("run %q not found (try: sqz list)", id)
+					return fmt.Errorf("run %q not found (try: outgist list)", id)
 				}
 				return err
 			}
@@ -80,7 +80,7 @@ func (a *app) showCmd() *cobra.Command {
 					}
 				}
 			}
-			fmt.Fprintf(out, "recall     sqz recall %s --lines 1-120   |   sqz recall %s --grep \"<term>\" -C 3\n", run.ID, run.ID)
+			fmt.Fprintf(out, "recall     outgist recall %s --lines 1-120   |   outgist recall %s --grep \"<term>\" -C 3\n", run.ID, run.ID)
 
 			if strings.TrimSpace(run.ReducerStats) != "" {
 				var m map[string]float64

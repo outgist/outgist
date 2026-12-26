@@ -71,9 +71,9 @@ func qm(s string) string { return regexp.QuoteMeta(s) }
 // omission marker and the recall hint.
 func baseFacts(exit int) []string {
 	return []string{
-		fmt.Sprintf(`(?m)^\[sqz [0-9a-f]{6}\] .+   exit %d   [\d.,]+ (B|KB|MB) / [\d,]+ lines -> [\d.,]+ (B|KB|MB)  \(~[\d.]+%% cut, ~[\d.]+[kM]? tokens saved\)   (\d+(\.\d+)?(ms|s)|m\d+s)$`, exit),
+		fmt.Sprintf(`(?m)^\[outgist [0-9a-f]{6}\] .+   exit %d   [\d.,]+ (B|KB|MB) / [\d,]+ lines -> [\d.,]+ (B|KB|MB)  \(~[\d.]+%% cut, ~[\d.]+[kM]? tokens saved\)   (\d+(\.\d+)?(ms|s)|m\d+s)$`, exit),
 		`(?m)^omitted  [\d,]+ lines · [\d,]+ duplicate lines folded · \d+ stack frames · \d+ items not shown`,
-		`sqz recall [0-9a-f]{6} --(grep|lines)`,
+		`outgist recall [0-9a-f]{6} --(grep|lines)`,
 	}
 }
 

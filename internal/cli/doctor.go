@@ -12,10 +12,10 @@ import (
 	"github.com/klauspost/compress/zstd"
 	"github.com/spf13/cobra"
 
-	"github.com/sqz-dev/sqz/internal/config"
-	"github.com/sqz-dev/sqz/internal/encoding"
-	"github.com/sqz-dev/sqz/internal/store"
-	"github.com/sqz-dev/sqz/internal/version"
+	"github.com/outgist/outgist/internal/config"
+	"github.com/outgist/outgist/internal/encoding"
+	"github.com/outgist/outgist/internal/store"
+	"github.com/outgist/outgist/internal/version"
 )
 
 type doctorCheck struct {
@@ -70,7 +70,7 @@ func (a *app) doctorCmd() *cobra.Command {
 			}
 
 			// FTS5 roundtrip on a fresh temporary store.
-			tmp, terr := os.MkdirTemp("", "sqz-doctor-*")
+			tmp, terr := os.MkdirTemp("", "outgist-doctor-*")
 			if terr != nil {
 				add("fts5 roundtrip", false, terr.Error())
 			} else {
@@ -98,7 +98,7 @@ func (a *app) doctorCmd() *cobra.Command {
 			}
 
 			// zstd roundtrip.
-			sample := []byte("sqz zstd roundtrip: 压缩测试 1234567890 " + string(bytes.Repeat([]byte("abc"), 200)))
+			sample := []byte("outgist zstd roundtrip: 压缩测试 1234567890 " + string(bytes.Repeat([]byte("abc"), 200)))
 			enc, eerr := zstd.NewWriter(nil)
 			var zok bool
 			var zinfo string
@@ -136,7 +136,7 @@ func (a *app) doctorCmd() *cobra.Command {
 
 			out := cmd.OutOrStdout()
 			failed := 0
-			fmt.Fprintln(out, "sqz doctor")
+			fmt.Fprintln(out, "outgist doctor")
 			for _, c := range checks {
 				mark := "FAIL"
 				if c.ok {

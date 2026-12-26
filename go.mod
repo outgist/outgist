@@ -1,4 +1,4 @@
-module github.com/sqz-dev/sqz
+module github.com/outgist/outgist
 
 go 1.26.0
 

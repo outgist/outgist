@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/store"
 )
 
 // Summary is the aggregate over a set of runs.
@@ -196,7 +196,7 @@ func kindsLine(kinds map[string]int) string {
 // RenderText returns the human-readable report.
 func RenderText(s Summary, label string) string {
 	var b strings.Builder
-	title := "sqz stats"
+	title := "outgist stats"
 	if label != "" {
 		title += "  (" + label + ")"
 	}

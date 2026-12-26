@@ -1,4 +1,4 @@
-// Package version holds build-time version metadata for sqz.
+// Package version holds build-time version metadata for outgist.
 package version
 
 import "fmt"

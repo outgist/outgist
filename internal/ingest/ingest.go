@@ -12,9 +12,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sqz-dev/sqz/internal/encoding"
-	"github.com/sqz-dev/sqz/internal/runner"
-	"github.com/sqz-dev/sqz/internal/token"
+	"github.com/outgist/outgist/internal/encoding"
+	"github.com/outgist/outgist/internal/runner"
+	"github.com/outgist/outgist/internal/token"
 )
 
 const (
@@ -47,7 +47,7 @@ type Sink struct {
 
 // NewSink creates a spool file in the OS temp directory.
 func NewSink() (*Sink, error) {
-	f, err := os.CreateTemp("", "sqz-spool-*.log")
+	f, err := os.CreateTemp("", "outgist-spool-*.log")
 	if err != nil {
 		return nil, err
 	}
@@ -209,7 +209,7 @@ func (s *Sink) FallbackOutput() []byte {
 	if i := bytes.IndexByte(tail, '\n'); i >= 0 && i < len(tail)-1 {
 		tail = tail[i+1:]
 	}
-	marker := fmt.Sprintf("\n... [sqz] digest unavailable; showing first and last output (%d bytes total) ...\n", total)
+	marker := fmt.Sprintf("\n... [outgist] digest unavailable; showing first and last output (%d bytes total) ...\n", total)
 	out := make([]byte, 0, len(s.Head)+len(tail)+len(marker)+2)
 	out = append(out, s.Head...)
 	if len(out) > 0 && out[len(out)-1] != '\n' {

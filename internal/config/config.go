@@ -1,4 +1,4 @@
-// Package config loads sqz settings from <home>/config.toml.
+// Package config loads outgist settings from <home>/config.toml.
 package config
 
 import (
@@ -48,7 +48,7 @@ func Default() Config {
 			Enabled:    false,
 			BaseURL:    "https://api.openai.com/v1",
 			Model:      "gpt-4o-mini",
-			APIKeyEnv:  "SQZ_LLM_API_KEY",
+			APIKeyEnv:  "OUTGIST_LLM_API_KEY",
 			TimeoutSec: 30,
 		},
 	}
@@ -65,8 +65,8 @@ func ClampBudget(b int) int {
 	return b
 }
 
-// HomeDir resolves the sqz data directory. Priority: explicit override, the
-// SQZ_HOME environment variable, then the per-OS user data location.
+// HomeDir resolves the outgist data directory. Priority: explicit override, the
+// OUTGIST_HOME environment variable, then the per-OS user data location.
 func HomeDir(override string) string {
 	if override != "" {
 		if abs, err := filepath.Abs(override); err == nil {
@@ -74,7 +74,7 @@ func HomeDir(override string) string {
 		}
 		return override
 	}
-	if env := os.Getenv("SQZ_HOME"); env != "" {
+	if env := os.Getenv("OUTGIST_HOME"); env != "" {
 		if abs, err := filepath.Abs(env); err == nil {
 			return abs
 		}
@@ -83,24 +83,24 @@ func HomeDir(override string) string {
 	switch runtime.GOOS {
 	case "windows":
 		if la := os.Getenv("LOCALAPPDATA"); la != "" {
-			return filepath.Join(la, "sqz")
+			return filepath.Join(la, "outgist")
 		}
 	case "darwin":
 		if h, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(h, "Library", "Application Support", "sqz")
+			return filepath.Join(h, "Library", "Application Support", "outgist")
 		}
 	default:
 		if xd := os.Getenv("XDG_DATA_HOME"); xd != "" {
-			return filepath.Join(xd, "sqz")
+			return filepath.Join(xd, "outgist")
 		}
 		if h, err := os.UserHomeDir(); err == nil {
-			return filepath.Join(h, ".local", "share", "sqz")
+			return filepath.Join(h, ".local", "share", "outgist")
 		}
 	}
 	if h, err := os.UserHomeDir(); err == nil {
-		return filepath.Join(h, ".sqz")
+		return filepath.Join(h, ".outgist")
 	}
-	return ".sqz"
+	return ".outgist"
 }
 
 // Path returns the config file path inside home.
@@ -143,7 +143,7 @@ func normalise(c *Config) {
 		c.LLM.BaseURL = "https://api.openai.com/v1"
 	}
 	if c.LLM.APIKeyEnv == "" {
-		c.LLM.APIKeyEnv = "SQZ_LLM_API_KEY"
+		c.LLM.APIKeyEnv = "OUTGIST_LLM_API_KEY"
 	}
 	if c.LLM.TimeoutSec <= 0 {
 		c.LLM.TimeoutSec = 30
@@ -153,7 +153,7 @@ func normalise(c *Config) {
 // Sample returns a commented default config file for documentation.
 func Sample() string {
 	return strings.Join([]string{
-		"# sqz configuration (all keys optional)",
+		"# outgist configuration (all keys optional)",
 		"budget_tokens = 1500        # digest token budget, 300..8000",
 		"index_max_lines = 200000    # max lines indexed in FTS5 per run",
 		"retention_days = 14        # runs older than this are removed by gc",
@@ -164,7 +164,7 @@ func Sample() string {
 		"enabled = false",
 		"base_url = \"https://api.openai.com/v1\"",
 		"model = \"gpt-4o-mini\"",
-		"api_key_env = \"SQZ_LLM_API_KEY\"",
+		"api_key_env = \"OUTGIST_LLM_API_KEY\"",
 		"timeout_sec = 30",
 		"",
 	}, "\n")

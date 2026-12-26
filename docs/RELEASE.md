@@ -4,16 +4,17 @@
 
 ## 0. 发布前必须确认/修改
 
-- [ ] **命名与重名检查**：设计稿要求发布前检查 `sqz` 是否被占用（GitHub 仓库、Go module proxy、npm/crates、商标）。备选名：`ctxs`、`pinch`。
-- [ ] **替换占位命名空间**：全仓库当前使用 `github.com/sqz-dev/sqz` 作为 module path 与下载地址（`go.mod`、`README*`、`docs/*`、`install.sh`、`install.ps1`、`.goreleaser.yaml`、`.github/workflows/*`）。发布前用真实 `owner/repo` 全局替换：
+- [x] **命名与重名检查**：2026-12-26 已核查并确定产品名 `outgist`、owner `outgist`（仓库 `outgist/outgist`）。原拟定名 `sqz` 与 GitHub 上 `ojuschugh1/sqz`（686 Star，同定位）重名且 `github.com/sqz-dev` 为他人账号，已弃用；`outgist`、`outgist-dev` 当日在 GitHub 用户、npm、crates.io 均空闲，发布前再复查一次。
+- [x] **命名空间已落地**：全仓库已使用 `github.com/outgist/outgist` 作为 module path 与下载地址（`go.mod`、`README*`、`docs/*`、`install.sh`、`install.ps1`、`.goreleaser.yaml`、`.github/workflows/*`）。发布前确认 GitHub owner `outgist`（组织或个人账号）已注册、仓库已创建；如最终 owner/repo 有变，全局替换：
   ```bash
-  grep -rn "sqz-dev" --include="*.{go,md,yml,yaml,sh,ps1}" .
+  grep -rn "github.com/outgist/outgist" --include="*.{go,md,yml,yaml,sh,ps1}" .
+  grep -rni "sqz" --include="*.{go,md,yml,yaml,sh,ps1}" .   # 应无输出（历史说明除外）
   ```
   改完跑 `go mod tidy && go test ./...`。
 - [ ] **录 GIF / 终端录屏**：README 第一屏建议放 10 秒演示（原始 2.1 MB → 摘要 4 KB → `recall` 取回）。当前 README 用的是真实文本输出，没有 GIF。
 - [ ] **真实 MCP 客户端联调**：在 Claude Code / Codex 中手工跑一次 `run` → `recall` → `list_runs`。当前只有协议层自动化测试。
-- [ ] **`--llm` 联调（可选）**：配置 `[llm] enabled=true` + `SQZ_LLM_API_KEY`，确认润色结果通过事实校验、失败时回退。当前只有编译与回退逻辑检查。
-- [ ] **真实仓库 E2E**：在至少 3 个真实仓库跑 `sqz run -- pytest -q`、`go test ./...`、`git diff`，与 `docs/BENCHMARK.md` 的合成语料结果分开记录。若发现解析问题，补进 `bench/corpus.go` 或 `testdata/`。
+- [ ] **`--llm` 联调（可选）**：配置 `[llm] enabled=true` + `OUTGIST_LLM_API_KEY`，确认润色结果通过事实校验、失败时回退。当前只有编译与回退逻辑检查。
+- [ ] **真实仓库 E2E**：在至少 3 个真实仓库跑 `outgist run -- pytest -q`、`go test ./...`、`git diff`，与 `docs/BENCHMARK.md` 的合成语料结果分开记录。若发现解析问题，补进 `bench/corpus.go` 或 `testdata/`。
 - [ ] **可选改进（非阻塞）**：提升大输出吞吐（当前 ~21 MB/s，80 MB 触发 3 秒兜底）；降低峰值内存（33.7 MB → 目标 ≤25 MB）；`--exact-token` / `--json-path` / `--stdin`。
 
 ## 1. 版本与标签
@@ -26,10 +27,10 @@
   go test ./...
   go run ./bench -check bench/baseline.json
   ```
-- [ ] `git status` 干净；`.gitignore` 已排除 `bin/`、`.sqz-*`、`.tmp*`、`*.pprof`、`dist/`。
+- [ ] `git status` 干净；`.gitignore` 已排除 `bin/`、`.outgist-*`、`.tmp*`、`*.pprof`、`dist/`。
 - [ ] 打标签并推送：
   ```bash
-  git tag -a v0.1.0 -m "sqz v0.1.0"
+  git tag -a v0.1.0 -m "outgist v0.1.0"
   git push origin main --tags
   ```
 
@@ -37,12 +38,12 @@
 
 - [ ] 确认 GitHub 仓库已启用 Actions。`.github/workflows/release.yml` 会在 `v*` 标签上调用 goreleaser；`.goreleaser.yaml` 构建 `linux/darwin/windows × amd64/arm64` 六个目标（`CGO_ENABLED=0`，ldflags 注入版本/commit/日期），产出 `tar.gz`（Windows 为 `zip`）与 `checksums.txt`。
 - [ ] 如 goreleaser 配置或 Go 版本变化，先在本地/CI 跑 `goreleaser release --snapshot --clean` 验证（需要安装 goreleaser v2）。
-- [ ] 检查 Release 页面：六份归档 + `checksums.txt` 齐全；下载一个平台解压运行 `sqz --version` 与 `sqz doctor`。
-- [ ] 检查 `install.sh` / `install.ps1` 的 `REPO` 占位已替换，脚本从 Release 下载与解压的资产名与 goreleaser 输出一致（`sqz_<version>_<os>_<arch>.tar.gz|zip`）。
+- [ ] 检查 Release 页面：六份归档 + `checksums.txt` 齐全；下载一个平台解压运行 `outgist --version` 与 `outgist doctor`。
+- [ ] 检查 `install.sh` / `install.ps1` 的默认 `REPO`（`outgist/outgist`）与 Release 资产名一致（`outgist_<version>_<os>_<arch>.tar.gz|zip`）。
 
 ## 3. 发布后（人工）
 
 - [ ] 更新 README 的 CI 徽章指向真实仓库地址。
-- [ ] 若改了 module path，`go install github.com/<owner>/<repo>/cmd/sqz@latest` 验证可用。
+- [ ] `go install github.com/outgist/outgist/cmd/outgist@latest` 验证可用。
 - [ ] 通知渠道（设计稿建议，均可选）：Show HN（周二/周三美东上午）、V2EX 分享创造、r/LocalLLaMA、r/commandline、X thread、中文技术文章（"我怎么把 Agent 的上下文砍掉 90%"）。
 - [ ] 在 README / 发布帖中如实引用数字与限制：合成语料、80 MB 触发兜底、内存 33.7 MB 等，避免把 94% 说成真实仓库的普遍结果。

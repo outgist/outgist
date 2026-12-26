@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sqz-dev/sqz/internal/config"
-	"github.com/sqz-dev/sqz/internal/store"
+	"github.com/outgist/outgist/internal/config"
+	"github.com/outgist/outgist/internal/store"
 )
 
 type resp struct {
@@ -106,7 +106,7 @@ func TestMCPProtocolAndTools(t *testing.T) {
 	if err := json.Unmarshal(resps[0].Result, &initRes); err != nil {
 		t.Fatal(err)
 	}
-	if initRes.ProtocolVersion != "2025-06-18" || initRes.ServerInfo.Name != "sqz" || initRes.ServerInfo.Version != "0.1.0-test" {
+	if initRes.ProtocolVersion != "2025-06-18" || initRes.ServerInfo.Name != "outgist" || initRes.ServerInfo.Version != "0.1.0-test" {
 		t.Errorf("initialize result = %+v", initRes)
 	}
 	if _, ok := initRes.Capabilities["tools"]; !ok {

@@ -1,4 +1,4 @@
-# Contributing to sqz
+# Contributing to outgist
 
 Thanks for taking a look! This is a small Go project with a strong bias toward
 determinism, offline operation and an honest benchmark.
@@ -11,7 +11,7 @@ Requirements: Go 1.26+ (see `go.mod`). No cgo, no external services.
 go test ./...
 go vet ./...
 go run ./bench -check bench/baseline.json        # 20-case regression gate (~10 s)
-go run ./bench -bin ./bin/sqz -md bench/report.md -json bench/results.json   # full 300 cases
+go run ./bench -bin ./bin/outgist -md bench/report.md -json bench/results.json   # full 300 cases
 ```
 
 `make build`, `make test`, `make bench`, `make bench-smoke`, `make baseline`.
@@ -24,7 +24,7 @@ go run ./bench -bin ./bin/sqz -md bench/report.md -json bench/results.json   # f
 - **Never lose facts**: every new reducer or render change must keep
   `digest.Verify` green. Add a case to `internal/digest/digest_test.go` and,
   when it reflects a new output shape, a generator variant in `bench/corpus.go`.
-- **Never fail the wrapped command**: errors inside sqz (store, FTS, digest,
+- **Never fail the wrapped command**: errors inside outgist (store, FTS, digest,
   panics, timeouts) must degrade to pass-through/fallback output and preserve
   the child's exit code.
 - **Original output stays intact on disk**: redaction (R2) is digest-only.
@@ -38,7 +38,7 @@ If you change compression or recall behaviour, re-run the full benchmark and
 regenerate the baseline only when the change is intentional:
 
 ```bash
-go run ./bench -bin ./bin/sqz -md bench/report.md -json bench/results.json
+go run ./bench -bin ./bin/outgist -md bench/report.md -json bench/results.json
 go run ./bench -cases 20 -baseline bench/baseline.json
 ```
 
@@ -53,6 +53,6 @@ GBK handling lives in `internal/encoding` and is covered by `engine_test.go`
 
 ## Reporting bugs
 
-Please include: OS, `sqz --version`, `sqz doctor` output, the wrapped command
+Please include: OS, `outgist --version`, `outgist doctor` output, the wrapped command
 (or a minimal fixture producing the same output shape), and whether the
 problem is in the digest, `recall`, the MCP server or the store.

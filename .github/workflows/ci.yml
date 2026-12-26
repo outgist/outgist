@@ -36,7 +36,7 @@ jobs:
         run: go test ./...
 
       - name: build
-        run: go build ./cmd/sqz
+        run: go build ./cmd/outgist
 
       # Regression gate: 20-case baseline subset, fails if median cut, contract
       # fact coverage or recall hit@3 drops by more than 2 percentage points.
