@@ -21,8 +21,6 @@ builds:
     goarch:
       - amd64
       - arm64
-    ts:
-      - false
     ldflags:
       - -s -w -X github.com/outgist/outgist/internal/version.Version={{ .Version }} -X github.com/outgist/outgist/internal/version.Commit={{ .ShortCommit }} -X github.com/outgist/outgist/internal/version.Date={{ .Date }}
 
