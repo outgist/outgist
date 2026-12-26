@@ -13,7 +13,8 @@
   改完跑 `go mod tidy && go test ./...`。
 - [x] **owner 占坑（`outgist` 与 `outgist-dev` 均已注册）**：2026-12-26 已在 GitHub 创建两个组织（均属账号 `latadaoren`）：
   - `outgist`：Organization，id `373775534`，created `2026-12-26T06:47:26Z`；待创建仓库 `outgist/outgist` 并推送本仓库；
-  - `outgist-dev`：Organization，id `373777765`，created `2026-12-26T06:55:55Z`；防抢注备用，待创建占位仓库 `outgist-dev/outgist`（README 写明 `Reserved name; official project: https://github.com/outgist/outgist`）。
+  - `outgist-dev`：Organization，id `373777765`，created `2026-12-26T06:55:55Z`；防抢注备用。已创建公开占位仓库 `https://github.com/outgist-dev/outgist`（仅 README，写明 `Reserved name; official project: https://github.com/outgist/outgist`；未推送代码）。
+  - 保留的待办：`outgist/outgist` 业务仓库尚未创建，本地代码尚未推送。
   - 包名占位（可选，防 npm / crates.io 抢注）：npm 包 `outgist`、crates.io crate `outgist` 截至 2026-12-26 空闲，可发 0.0.0 占位包。
 - [ ] **录 GIF / 终端录屏**：README 第一屏建议放 10 秒演示（原始 2.1 MB → 摘要 4 KB → `recall` 取回）。当前 README 用的是真实文本输出，没有 GIF。
 - [ ] **真实 MCP 客户端联调**：在 Claude Code / Codex 中手工跑一次 `run` → `recall` → `list_runs`。当前只有协议层自动化测试。
